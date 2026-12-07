@@ -1,7 +1,6 @@
 import { isTauri, invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import {
-  AudioLines,
   BatteryCharging,
   BatteryMedium,
   Bell,
@@ -504,7 +503,12 @@ export function App() {
                     </>
                   ) : playing ? (
                     <>
-                      <AudioLines size={14} /> Playing
+                      <span className="island-eq" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>{' '}
+                      Playing
                     </>
                   ) : (
                     <>
@@ -526,7 +530,9 @@ export function App() {
                     else setSurface('quick', true)
                   }}
                 >
-                  <span className="subject-icon">
+                  <span
+                    className={`subject-icon${notice.key === 'next-class' ? ' is-study' : ''}`}
+                  >
                     {notice.key === 'next-class' ? (
                       <CalendarDays size={20} />
                     ) : (

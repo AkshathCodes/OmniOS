@@ -11,7 +11,7 @@ import {
   FileText,
   GraduationCap,
   MessageSquare,
-  MonitorUp,
+  Info,
   Play,
   Plus,
   Send,
@@ -24,6 +24,8 @@ import {
   type TutorMode,
 } from '../integrations/omniTutor'
 import './study.css'
+import './tutor.css'
+import './academics.css'
 
 type ViewProps = {
   notify: (message: string) => void
@@ -158,7 +160,7 @@ export function TutorView({ notify, navigate }: ViewProps) {
             {session ? 'Continue session' : 'Start learning'} <span>↗</span>
           </button>
           <div className="study-footnote">
-            <MonitorUp size={14} /> Screen capture is unavailable in this
+            <Info size={14} /> Screen capture is unavailable in this
             preview.
           </div>
         </article>

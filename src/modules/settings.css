@@ -1,0 +1,578 @@
+.sys-device-mark,
+.sys-profile-icon,
+.sys-tuning-icon,
+.sys-setting-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 13px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.sys-tuning-card,
+.sys-settings-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.sys-tuning-copy strong,
+.sys-setting-intro strong,
+.sys-setting-line strong {
+  font-size: 12px;
+  font-weight: 580;
+}
+.sys-tuning-copy span,
+.sys-setting-intro span,
+.sys-setting-line span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.sys-tuning-divider,
+.sys-setting-divider {
+  height: 1px;
+  background: var(--line);
+}
+.sys-preview-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  color: var(--text);
+  font: inherit;
+  font-size: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sys-preview-button:hover {
+  background: var(--panel-hover);
+}
+.settings-view .sys-section-heading {
+  margin-top: 25px;
+}
+.sys-settings-card {
+  padding: 14px 16px;
+}
+.sys-setting-intro {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.sys-setting-icon {
+  height: 34px;
+  width: 34px;
+  border-radius: 10px;
+}
+.sys-setting-intro > div:last-child,
+.sys-setting-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sys-theme-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.sys-theme-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.sys-theme-choice:hover {
+  background: var(--panel-hover);
+}
+.sys-setting-divider {
+  margin: 14px 0;
+}
+.sys-setting-line {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 51px;
+}
+.sys-setting-line > div:first-child:not(.sys-line-icon) {
+  min-width: 0;
+}
+.sys-setting-line > div:first-child strong,
+.sys-setting-text strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.sys-line-icon {
+  width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  flex: none;
+}
+.sys-setting-text {
+  flex: 1;
+}
+.sys-accent-options {
+  margin-left: auto;
+  display: flex;
+  gap: 9px;
+}
+.sys-accent-swatch {
+  height: 23px;
+  width: 23px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--swatch);
+  border: 2px solid transparent;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.sys-toggle {
+  height: 20px;
+  width: 36px;
+  border: 0;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--line);
+  margin-left: auto;
+  cursor: pointer;
+  transition: background 0.18s;
+  flex: none;
+}
+.sys-toggle i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0004;
+  transition: transform 0.18s;
+}
+.sys-select-wrap {
+  position: relative;
+  margin-left: auto;
+}
+.sys-select-wrap select {
+  appearance: none;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 28px 7px 10px;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.sys-select-wrap svg {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.sys-settings-foot {
+  margin-top: 14px;
+  padding: 11px 12px;
+}
+.sys-toggle:hover {
+  filter: brightness(1.1);
+}
+.sys-settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.sys-settings-group {
+  min-width: 0;
+}
+.sys-settings-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.sys-settings-group-heading h2 {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -.02em;
+}
+.sys-settings-group-heading > svg {
+  color: var(--accent);
+}
+.sys-settings-card {
+  height: calc(100% - 46px);
+  padding: 14px;
+  border-radius: 13px;
+}
+.sys-settings-card .sys-setting-intro {
+  margin-bottom: 12px;
+}
+.sys-theme-options {
+  gap: 6px;
+}
+.sys-theme-choice {
+  gap: 5px;
+  min-height: 35px;
+  border-radius: 8px;
+  font-size: 9px;
+}
+.sys-setting-line {
+  gap: 9px;
+  min-height: 49px;
+}
+.sys-setting-line strong,
+.sys-setting-text strong {
+  font-size: 10px;
+}
+.sys-setting-line span,
+.sys-setting-text span {
+  font-size: 9px;
+  line-height: 1.4;
+}
+.sys-setting-divider {
+  margin: 12px 0;
+}
+.sys-settings-foot {
+  margin-top: 12px;
+  padding: 9px 11px;
+  font-size: 9px;
+}
+@media (max-width: 740px) {
+  .sys-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sys-settings-card {
+    height: auto;
+  }
+  .sys-settings-group-heading {
+    margin-top: 3px;
+  }
+}
+@media (max-width: 460px) {
+  .sys-theme-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sys-setting-line {
+    gap: 7px;
+  }
+  .sys-accent-options {
+    gap: 7px;
+  }
+}
+
+/* Settings: grouped-list layout in the black-glass language. Scoped to .settings-view. */
+.settings-view .sys-page-top {
+  margin-bottom: 22px;
+}
+.settings-view .sys-kicker {
+  margin-bottom: 8px;
+  color: var(--subtle);
+}
+.settings-view .sys-page-top h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+.settings-view .sys-page-top p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.settings-view .sys-preview-button {
+  height: 32px;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 560;
+}
+.settings-view .sys-preview-button:hover {
+  background: var(--panel-hover);
+}
+
+.settings-view .sys-settings-grid {
+  gap: 14px;
+}
+.settings-view .sys-settings-group-heading {
+  align-items: flex-end;
+  min-height: 0;
+  margin: 0 4px 8px;
+  padding: 0;
+}
+.settings-view .sys-settings-group-heading .sys-eyebrow {
+  display: block;
+  color: var(--subtle);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.settings-view .sys-settings-group-heading h2 {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  font-weight: 560;
+  letter-spacing: 0;
+}
+.settings-view .sys-settings-group-heading > svg {
+  color: var(--subtle);
+}
+
+.settings-view .sys-settings-card {
+  height: auto;
+  padding: 4px 18px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+}
+.settings-view .sys-setting-intro {
+  gap: 12px;
+  margin: 14px 0 0;
+}
+.settings-view .sys-setting-intro > div:last-child {
+  gap: 2px;
+}
+.settings-view .sys-setting-intro strong {
+  font-size: var(--text-body);
+  font-weight: 560;
+  color: var(--text);
+}
+.settings-view .sys-setting-intro span,
+.settings-view .sys-setting-text span {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.35;
+}
+.settings-view .sys-setting-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+.settings-view .sys-theme-options {
+  gap: 8px;
+  margin: 14px 0;
+}
+.settings-view .sys-theme-choice {
+  flex-direction: column;
+  gap: 7px;
+  min-height: 0;
+  padding: 6px 6px 8px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  font-weight: 560;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+.settings-view .sys-theme-choice:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+.settings-view .sys-theme-choice[aria-pressed='true'] {
+  color: var(--text);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* pure-CSS island mock per theme; colours are fixed previews of each theme */
+.settings-view .settings-mock {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--mock-bg);
+  box-shadow: inset 0 0 0 1px rgb(127 127 140 / 0.2);
+}
+.settings-view .settings-mock::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 34%;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--mock-island);
+  box-shadow: 0 0 0 1px rgb(127 127 140 / 0.25);
+}
+.settings-view .settings-mock::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 6px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--mock-panel);
+  box-shadow: inset 0 0 0 1px rgb(127 127 140 / 0.2);
+}
+.settings-view .settings-mock-dark {
+  --mock-bg: linear-gradient(160deg, #2b2446, #0b0b12 70%);
+  --mock-island: #060607;
+  --mock-panel: #101013;
+}
+.settings-view .settings-mock-light {
+  --mock-bg: linear-gradient(160deg, #e3e2f0, #f4f4f6 70%);
+  --mock-island: #ffffff;
+  --mock-panel: #ffffff;
+}
+.settings-view .settings-mock-oled {
+  --mock-bg: #000;
+  --mock-island: #000;
+  --mock-panel: #0a0a0b;
+}
+.settings-view .settings-mock-system {
+  --mock-bg: linear-gradient(90deg, #f4f4f6 50%, #060607 50%);
+  --mock-island: linear-gradient(90deg, #ffffff 50%, #060607 50%);
+  --mock-panel: linear-gradient(90deg, #ffffff 50%, #101013 50%);
+}
+
+.settings-view .sys-accent-options {
+  gap: 10px;
+}
+.settings-view .sys-accent-swatch {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  box-shadow: none;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+.settings-view .sys-accent-swatch:hover {
+  transform: scale(1.08);
+}
+.settings-view .sys-accent-swatch[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--panel),
+    0 0 0 4px var(--swatch);
+}
+.settings-view .sys-accent-swatch svg {
+  color: #fff;
+}
+
+.settings-view .sys-setting-divider {
+  display: none;
+}
+.settings-view .sys-setting-line {
+  gap: 12px;
+  min-height: 0;
+  padding: 13px 0;
+}
+.settings-view .sys-setting-line:not(:first-child) {
+  border-top: 1px solid var(--hairline);
+}
+.settings-view .sys-setting-line > .sys-line-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--raised);
+  color: var(--muted);
+}
+.settings-view .sys-setting-text {
+  gap: 2px;
+}
+.settings-view .sys-setting-text strong {
+  display: block;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-body);
+  font-weight: 560;
+}
+
+.settings-view .sys-toggle {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  box-shadow: none;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.settings-view .sys-toggle:hover {
+  filter: none;
+  background: var(--panel-hover);
+}
+.settings-view .sys-toggle.on {
+  border-color: transparent;
+  background: var(--accent);
+}
+.settings-view .sys-toggle i {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  transform: translateX(0);
+  transition: transform var(--duration) var(--ease-spring);
+}
+.settings-view .sys-toggle.on i {
+  transform: translateX(16px);
+}
+
+.settings-view .sys-select-wrap {
+  flex: none;
+}
+.settings-view .sys-select-wrap select {
+  height: 32px;
+  min-width: 118px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+  color: var(--text);
+  font-size: var(--text-meta);
+  font-weight: 540;
+}
+.settings-view .sys-select-wrap svg {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.settings-view .sys-settings-foot {
+  margin-top: 12px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--subtle);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+.settings-view .sys-settings-foot svg {
+  color: var(--subtle);
+}

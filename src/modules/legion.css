@@ -1,0 +1,902 @@
+.sys-live-pill,
+.sys-demo-tag,
+.sys-section-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sys-live-pill {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 9px;
+}
+.sys-pulse {
+  width: 6px;
+  height: 6px;
+  opacity: 0.8;
+}
+.sys-section-note {
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 10px;
+}
+.sys-section-note svg {
+  color: #71d3a6;
+}
+.sys-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 29px;
+}
+.sys-profile-card {
+  position: relative;
+  text-align: left;
+  min-width: 0;
+  padding: 13px 12px 11px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 0.18s,
+    background 0.18s,
+    transform 0.18s;
+  font: inherit;
+}
+.sys-profile-card:hover {
+  background: var(--panel-hover);
+  transform: translateY(-1px);
+}
+.sys-profile-icon.orange {
+  color: #f0ad68;
+  background: color-mix(in srgb, #f0ad68 14%, transparent);
+}
+.sys-profile-icon.pink {
+  color: #ed91b2;
+  background: color-mix(in srgb, #ed91b2 14%, transparent);
+}
+.sys-profile-check {
+  position: absolute;
+  right: 11px;
+  top: 13px;
+  color: var(--accent);
+}
+.sys-profile-card strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.sys-profile-card > span {
+  font-size: 10px;
+  color: var(--muted);
+  display: block;
+  line-height: 1.4;
+  min-height: 28px;
+}
+.sys-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 29px;
+}
+.sys-stat-card {
+  padding: 13px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  min-width: 0;
+}
+.sys-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+.sys-stat-head svg {
+  color: var(--subtle);
+}
+.sys-stat-card > strong {
+  font-size: 25px;
+  letter-spacing: -0.05em;
+  font-weight: 620;
+  display: block;
+  margin-bottom: 9px;
+}
+.sys-stat-card > strong span {
+  font-size: 13px;
+  margin-left: 2px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.sys-stat-card small {
+  font-size: 9px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sys-stat-card small em {
+  font-style: normal;
+  color: var(--subtle);
+  padding: 0 3px;
+}
+.sys-hardware-note strong {
+  color: var(--text);
+  font-weight: 570;
+}
+@media (max-width: 760px) {
+  .sys-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sys-profile-card:last-child {
+    grid-column: span 2;
+  }
+  .sys-telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sys-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sys-ac-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, #70d5a8 27%, var(--line));
+  color: #83dcb4;
+  background: color-mix(in srgb, #70d5a8 10%, var(--panel));
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.sys-ac-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #70d5a8;
+}
+.sys-live-pill {
+  border-radius: 7px;
+  padding: 6px 9px;
+  letter-spacing: 0;
+  font-size: 10px;
+  font-weight: 560;
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  color: var(--accent);
+}
+.sys-telemetry-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sys-stat-card {
+  min-height: 132px;
+  padding: 12px 13px 9px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+}
+.sys-stat-head {
+  margin-bottom: 6px;
+  font-size: 9px;
+  letter-spacing: .06em;
+}
+.sys-stat-head svg {
+  color: var(--accent);
+}
+.sys-stat-card > strong {
+  font-size: 23px;
+  margin-bottom: 1px;
+  line-height: 1.15;
+}
+.sys-stat-card > strong span {
+  font-size: 12px;
+}
+.sys-stat-card small {
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.sys-trend {
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin-top: auto;
+  overflow: visible;
+  color: var(--accent);
+}
+.sys-legion-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(310px, .85fr);
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sys-legion-main-column {
+  display: grid;
+  gap: 10px;
+}
+.sys-control-panel {
+  min-width: 0;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+}
+.sys-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+.sys-panel-heading h2 {
+  margin-top: 3px;
+  font-size: 13px;
+  letter-spacing: -.015em;
+  font-weight: 620;
+}
+.sys-panel-heading > svg {
+  color: var(--accent);
+}
+.sys-mode-pill {
+  color: #83dcb4;
+  border: 1px solid color-mix(in srgb, #70d5a8 28%, var(--line));
+  background: color-mix(in srgb, #70d5a8 10%, var(--panel));
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 650;
+}
+.sys-thermal-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.sys-thermal-option {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 10px 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 38%, var(--panel));
+  color: var(--text);
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.sys-thermal-option strong {
+  font-size: 11px;
+  font-weight: 620;
+}
+.sys-thermal-option span {
+  color: var(--muted);
+  font-size: 9px;
+}
+.sys-thermal-option svg {
+  position: absolute;
+  right: 8px;
+  top: 9px;
+  color: var(--accent);
+}
+.sys-profile-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+.sys-profile-card {
+  min-height: 34px;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+.sys-profile-card:hover {
+  transform: none;
+}
+.sys-profile-card > svg:first-child {
+  color: var(--muted);
+  flex: none;
+}
+.sys-profile-card strong {
+  margin: 0;
+  font-size: 9px;
+  font-weight: 600;
+}
+.sys-profile-check {
+  position: static;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--accent);
+}
+.sys-profile-description {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.sys-profile-description span {
+  padding: 0 3px;
+  color: var(--subtle);
+}
+.sys-device-panel {
+  padding-bottom: 6px;
+}
+.sys-device-panel .sys-panel-heading {
+  margin-bottom: 5px;
+}
+.sys-device-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 47px;
+  border-bottom: 1px solid var(--line);
+}
+.sys-device-row:last-child {
+  border-bottom: 0;
+}
+.sys-device-row > svg {
+  width: 15px;
+  color: var(--muted);
+  flex: none;
+}
+.sys-device-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.sys-device-row strong {
+  font-size: 10px;
+  font-weight: 620;
+}
+.sys-device-row span:not(.sys-value-chip):not(.sys-demo-switch) {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.3;
+}
+.sys-value-chip,
+.sys-review-button {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 8px;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 9px;
+  font-weight: 600;
+}
+.sys-value-chip.muted {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg) 60%, var(--panel));
+}
+.sys-review-button:hover {
+  background: var(--panel-hover);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+.sys-demo-switch {
+  width: 30px;
+  height: 17px;
+  padding: 2px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 70%, #6d95c5);
+  flex: none;
+}
+.sys-demo-switch i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #f8f7ff;
+}
+.sys-hardware-note {
+  padding: 9px 11px;
+  font-size: 9px;
+  line-height: 1.45;
+  border-radius: 9px;
+}
+.sys-hardware-note svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 900px) {
+  .sys-legion-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, .9fr);
+  }
+  .sys-profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sys-profile-card {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 740px) {
+  .sys-telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sys-profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sys-profile-card {
+    justify-content: center;
+  }
+}
+@media (max-width: 460px) {
+  .sys-header-badges {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .sys-thermal-options {
+    grid-template-columns: 1fr;
+  }
+  .sys-thermal-option {
+    padding: 9px 10px;
+  }
+  .sys-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sys-profile-card:last-child {
+    grid-column: auto;
+  }
+}
+
+/* Redesign: Obsidian Island overrides (scoped) */
+/* Legion tab: "Obsidian Island" control/telemetry page. Every rule is scoped
+   under .legion-view so the shared system.css classes are untouched elsewhere. */
+
+/* Hero */
+.legion-view .sys-page-top {
+  margin-bottom: var(--space-5);
+}
+.legion-view .sys-page-top h1 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.legion-view .sys-page-top p {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-meta);
+}
+.legion-view .sys-header-badges {
+  gap: var(--space-2);
+}
+.legion-view .sys-ac-badge,
+.legion-view .sys-live-pill {
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-meta);
+  font-weight: 560;
+  letter-spacing: 0;
+}
+.legion-view .sys-ac-badge {
+  gap: 6px;
+  color: var(--positive);
+  background: color-mix(in srgb, var(--positive) 12%, transparent);
+}
+.legion-view .sys-ac-badge i {
+  width: 6px;
+  height: 6px;
+  background: var(--positive);
+}
+.legion-view .sys-live-pill {
+  gap: 6px;
+  color: var(--muted);
+  background: var(--raised);
+}
+.legion-view .sys-pulse {
+  width: 6px;
+  height: 6px;
+  background: var(--tone-system);
+  border-radius: 50%;
+  opacity: 1;
+}
+
+/* Stat cards */
+.legion-view .sys-telemetry-grid {
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.legion-view .sys-stat-card {
+  min-height: 150px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+}
+.legion-view .sys-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  color: var(--subtle);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.legion-view .sys-stat-head svg {
+  color: var(--subtle);
+}
+.legion-view .sys-stat-card > strong {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--text);
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.legion-view .sys-stat-card > strong span {
+  margin-left: 3px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.legion-view .sys-stat-card small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.35;
+  white-space: normal;
+}
+.legion-view .sys-trend {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  overflow: visible;
+  color: var(--tone-system);
+}
+.legion-view .sys-trend.calm {
+  color: var(--tone-calm);
+}
+.legion-view .sys-trend.system {
+  color: var(--tone-system);
+}
+
+/* Panels */
+.legion-view .sys-legion-columns {
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.legion-view .sys-legion-main-column {
+  gap: var(--space-3);
+}
+.legion-view .sys-control-panel {
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+}
+.legion-view .sys-panel-heading {
+  margin-bottom: var(--space-4);
+}
+.legion-view .sys-panel-heading h2 {
+  margin-top: var(--space-1);
+  color: var(--text);
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.legion-view .sys-eyebrow {
+  color: var(--subtle);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.legion-view .sys-panel-heading > svg {
+  color: var(--subtle);
+}
+.legion-view .sys-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  font-weight: 560;
+  white-space: nowrap;
+}
+.legion-view .sys-section-note {
+  color: var(--subtle);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.legion-view .sys-section-note svg {
+  color: var(--positive);
+}
+
+/* Thermal mode: segmented pill control */
+.legion-view .sys-thermal-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+}
+.legion-view .sys-thermal-option {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  text-align: center;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+.legion-view .sys-thermal-option:hover {
+  background: color-mix(in srgb, var(--raised) 55%, transparent);
+  color: var(--text);
+}
+.legion-view .sys-thermal-option strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+.legion-view .sys-thermal-option strong::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--subtle);
+  opacity: 0.5;
+}
+.legion-view .sys-thermal-option span {
+  color: var(--subtle);
+  font-size: var(--text-label);
+  line-height: 1.2;
+}
+.legion-view .sys-thermal-option.selected {
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: var(--shadow-card), 0 1px 3px rgb(0 0 0 / 0.18);
+  padding-right: 26px;
+}
+.legion-view .sys-thermal-option.selected strong::before {
+  background: var(--tone-system);
+  opacity: 1;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--tone-system) 60%, transparent);
+}
+.legion-view .sys-thermal-option svg {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: var(--accent-text);
+}
+
+/* Activity profiles: pill chips */
+.legion-view .sys-profile-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+.legion-view .sys-profile-card {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+.legion-view .sys-profile-card:hover {
+  transform: none;
+  background: color-mix(in srgb, var(--raised) 60%, var(--text) 8%);
+  color: var(--text);
+}
+.legion-view .sys-profile-card > svg:first-child {
+  color: inherit;
+  opacity: 0.8;
+}
+.legion-view .sys-profile-card strong {
+  margin: 0;
+  color: inherit;
+  font-size: var(--text-meta);
+  font-weight: 560;
+}
+.legion-view .sys-profile-card.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.legion-view .sys-profile-card.is-selected > svg:first-child {
+  color: var(--accent-text);
+  opacity: 1;
+}
+.legion-view .sys-profile-check {
+  color: var(--accent-text);
+}
+.legion-view .sys-profile-description {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+.legion-view .sys-profile-description span {
+  padding: 0 4px;
+  color: var(--subtle);
+}
+
+/* Device settings list */
+.legion-view .sys-device-panel {
+  padding-bottom: var(--space-2);
+}
+.legion-view .sys-device-panel .sys-panel-heading {
+  margin-bottom: var(--space-2);
+}
+.legion-view .sys-device-row {
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.legion-view .sys-device-row:last-child {
+  border-bottom: 0;
+}
+.legion-view .sys-device-row > svg {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  box-sizing: border-box;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+  color: var(--muted);
+}
+.legion-view .sys-device-row > div {
+  gap: 2px;
+}
+.legion-view .sys-device-row strong {
+  color: var(--text);
+  font-size: var(--text-body);
+  font-weight: 560;
+}
+.legion-view .sys-device-row span:not(.sys-value-chip):not(.sys-demo-switch) {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.3;
+}
+.legion-view .sys-value-chip,
+.legion-view .sys-review-button {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--text);
+  font-size: var(--text-meta);
+  font-weight: 560;
+}
+.legion-view .sys-value-chip.muted {
+  color: var(--subtle);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.legion-view .sys-review-button:hover {
+  background: color-mix(in srgb, var(--raised) 60%, var(--text) 8%);
+  color: var(--accent-text);
+}
+.legion-view .sys-demo-switch {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  flex: none;
+}
+.legion-view .sys-demo-switch i {
+  width: 16px;
+  height: 16px;
+  background: var(--text);
+}
+
+/* Demo / sample note */
+.legion-view .sys-hardware-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-1);
+  border-radius: 0;
+  background: transparent;
+  color: var(--subtle);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+}
+.legion-view .sys-hardware-note svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--subtle);
+}
+.legion-view .sys-hardware-note strong {
+  color: var(--muted);
+  font-weight: 560;
+}
+
+/* Responsive */
+@media (max-width: 460px) {
+  .legion-view .sys-stat-card > strong {
+    font-size: 30px;
+  }
+  .legion-view .sys-thermal-option {
+    min-height: 46px;
+    padding: 6px 8px;
+  }
+}
+
+.legion-view .sys-profile-icon.orange {
+  color: var(--tone-focus);
+  background: color-mix(in srgb, var(--tone-focus) 14%, transparent);
+}
+.legion-view .sys-profile-icon.pink {
+  color: var(--tone-media);
+  background: color-mix(in srgb, var(--tone-media) 14%, transparent);
+}

@@ -1,0 +1,264 @@
+/* Dashboard chrome: header, tab bar, notice, content frame.
+   Scoped under .shell-header / .shell-nav so the quick panel is unaffected. */
+
+.shell-header {
+  min-height: 56px;
+  padding: 0 14px 0 12px;
+  background: var(--chrome);
+}
+.shell-header .shell-brand {
+  gap: 10px;
+}
+.shell-header .shell-brand > svg {
+  color: var(--accent);
+}
+.shell-header .shell-brand > strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.shell-header .shell-actions {
+  gap: 8px;
+}
+.shell-header .quick-back {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--text);
+}
+.shell-header .quick-back:hover {
+  background: var(--panel-hover);
+}
+
+.shell-header .search-trigger {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  gap: 8px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+.shell-header .search-trigger:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+.shell-header .search-trigger kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: var(--text-label);
+  line-height: 1.2;
+}
+
+.shell-header .shell-actions .icon-button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--muted);
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+.shell-header .shell-actions .icon-button:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+.shell-header .shell-actions .icon-button[aria-pressed='true'] {
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Tab bar: one segmented pill holding the tabs */
+.shell-nav {
+  flex-shrink: 0;
+  overflow: auto hidden;
+  padding: 8px 14px;
+  background: var(--rail);
+  scrollbar-width: none;
+}
+.shell-nav::-webkit-scrollbar {
+  display: none;
+}
+.shell-nav [role='tablist'] {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+}
+.shell-nav .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+.shell-nav .nav-item:hover {
+  color: var(--text);
+  background: var(--panel-hover);
+}
+.shell-nav .nav-item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.shell-nav .nav-item[aria-selected='true'] {
+  color: var(--text);
+  background: var(--raised);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    var(--shadow-card);
+}
+.shell-nav .nav-item[aria-selected='true'] svg {
+  color: var(--accent);
+}
+
+/* Notice: slim accent-tinted card (dashboard only; quick panel has its own) */
+.shell-nav ~ .dashboard-notice {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 14px 0;
+  padding: 7px 7px 7px 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.shell-nav ~ .dashboard-notice > span {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.shell-nav ~ .dashboard-notice > span > svg {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--accent-text);
+}
+.shell-nav ~ .dashboard-notice > span > strong,
+.shell-nav ~ .dashboard-notice > span > small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shell-nav ~ .dashboard-notice > span > strong {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.shell-nav ~ .dashboard-notice > span > small {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.shell-nav ~ .dashboard-notice > .icon-button {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--muted);
+}
+.shell-nav ~ .dashboard-notice > .icon-button:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+/* Content frame */
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-5);
+  background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 200ms ease;
+}
+.dashboard-content:hover,
+.dashboard-content:focus-within {
+  scrollbar-color: var(--line) transparent;
+}
+.loading-module {
+  padding: 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 680px) {
+  .shell-header {
+    min-height: 50px;
+    padding: 0 10px;
+  }
+  .shell-header .search-trigger {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+  .shell-header .search-trigger span,
+  .shell-header .search-trigger kbd {
+    display: none;
+  }
+  .shell-nav {
+    padding: 6px 10px;
+  }
+  .shell-nav .nav-item {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .shell-nav ~ .dashboard-notice {
+    margin: 8px 10px 0;
+  }
+  .dashboard-content {
+    padding: 12px;
+  }
+}

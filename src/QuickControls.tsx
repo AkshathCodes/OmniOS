@@ -125,11 +125,11 @@ export function QuickControls(props: Props) {
         </div>
       )}
       <div className="quick-grid">
-        <section className="quick-card quick-media">
+        <section className={`quick-card quick-media ${track.color}`}>
           <h2>Media</h2>
           <div className="quick-track">
-            <span className={`subject-icon album-icon ${track.color}`}>
-              <AudioLines size={21} />
+            <span className={`quick-art ${track.color}`}>
+              <AudioLines size={20} />
             </span>
             <span>
               <strong>{track.name}</strong>
@@ -164,6 +164,10 @@ export function QuickControls(props: Props) {
           </div>
           <div className="quick-progress" aria-hidden="true">
             <i style={{ width: `${(trackTime / track.duration) * 100}%` }} />
+          </div>
+          <div className="quick-times" aria-hidden="true">
+            <span>{formatTime(trackTime)}</span>
+            <span>{formatTime(track.duration)}</span>
           </div>
         </section>
         <section className="quick-card quick-sound">
