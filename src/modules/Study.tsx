@@ -171,6 +171,17 @@ export function TutorView({ notify, navigate }: ViewProps) {
             <span className="study-kicker">PICK UP WHERE YOU LEFT OFF</span>
             <span className="demo-tag">SAMPLE</span>
           </div>
+          <div className="concept-preview">
+            <div className="concept-preview-head">
+              <div><span className="study-kicker">GUIDED DRAWING · PREVIEW</span><h3>Cache address breakdown</h3></div>
+              <span className="concept-chip">Address fields</span>
+            </div>
+            <div className="address-map" aria-label="Address fields: tag, set index, and offset">
+              <span>Tag</span><i /><span>Set index</span><i /><span>Offset</span>
+            </div>
+            <div className="concept-caption"><Sparkles size={13} /> Illustrative learning visual</div>
+          </div>
+          <div className="recent-sessions-title"><span className="study-kicker">RECENT SESSIONS</span><span>3 samples</span></div>
           {lessons.map((lesson, index) => (
             <button
               className="lesson-row"
@@ -281,6 +292,9 @@ const assignments = [
 
 const schedule = [
   {
+    id: 'ece252-mon',
+    day: 'Mon',
+    start: 11,
     time: '11:00 AM',
     end: '11:50 AM',
     title: 'Introduction to Computer Engineering',
@@ -290,6 +304,9 @@ const schedule = [
     color: 'purple',
   },
   {
+    id: 'cs400-tue',
+    day: 'Tue',
+    start: 13,
     time: '1:20 PM',
     end: '2:10 PM',
     title: 'Programming III',
@@ -299,6 +316,9 @@ const schedule = [
     color: 'blue',
   },
   {
+    id: 'math340-mon',
+    day: 'Mon',
+    start: 15,
     time: '3:30 PM',
     end: '4:20 PM',
     title: 'Elementary Matrix & Linear Algebra',
@@ -306,6 +326,26 @@ const schedule = [
     kind: 'Lecture',
     room: 'Van Vleck B130',
     color: 'amber',
+  },
+  {
+    id: 'ece252-wed', day: 'Wed', start: 11, time: '11:00 AM', end: '11:50 AM',
+    title: 'Introduction to Computer Engineering', code: 'ECE 252', kind: 'Lecture',
+    room: 'Engineering Hall 1800', color: 'purple',
+  },
+  {
+    id: 'cs400-thu', day: 'Thu', start: 13, time: '1:20 PM', end: '2:10 PM',
+    title: 'Programming III', code: 'COMP SCI 400', kind: 'Lecture',
+    room: 'Computer Sciences 1240', color: 'blue',
+  },
+  {
+    id: 'math340-wed', day: 'Wed', start: 15, time: '3:30 PM', end: '4:20 PM',
+    title: 'Elementary Matrix & Linear Algebra', code: 'MATH 340', kind: 'Lecture',
+    room: 'Van Vleck B130', color: 'amber',
+  },
+  {
+    id: 'ece252-fri', day: 'Fri', start: 11, time: '11:00 AM', end: '11:50 AM',
+    title: 'Introduction to Computer Engineering', code: 'ECE 252', kind: 'Lecture',
+    room: 'Engineering Hall 1800', color: 'purple',
   },
 ]
 
@@ -360,6 +400,9 @@ export function AcademicsView({
   const [filter, setFilter] = useState('Upcoming')
   const [done, setDone] = useState<string[]>(readCompletedAssignments)
   const [tab, setTab] = useState<AcademicSection>(initialSection)
+  const [selectedMeetingId, setSelectedMeetingId] = useState(schedule[0].id)
+  const selectedMeeting =
+    schedule.find((meeting) => meeting.id === selectedMeetingId) ?? schedule[0]
   const visible = useMemo(() => {
     const rows =
       filter === 'Upcoming'
@@ -680,49 +723,54 @@ export function AcademicsView({
 
       {tab === 'Schedule' && (
         <div className="study-panel section-panel schedule-panel">
-          <div className="section-title-row">
+          <div className="schedule-view-heading">
             <div>
               <div className="study-kicker">WEEK OF DECEMBER 7, 2026</div>
-              <h2>Monday schedule</h2>
+              <h2>Weekly timetable</h2>
             </div>
-            <span className="data-source-pill">
-              <span className="source-dot" /> Sample schedule
-            </span>
+            <span className="schedule-source-label"><span className="source-dot" /> SAMPLE SCHEDULE</span>
           </div>
-          <div className="schedule-date-row">
-            <CalendarDays size={16} />
-            <strong>Monday, December 7</strong>
-            <span>3 classes</span>
-          </div>
-          <div className="schedule-list">
-            {schedule.map((item, index) => (
-              <article className="schedule-row" key={item.code}>
-                <div className="schedule-time">
-                  <strong>{item.time}</strong>
-                  <span>{item.end}</span>
-                </div>
-                <span className={`schedule-marker ${item.color}`} />
-                <div className="schedule-class">
-                  <span className="study-kicker">
-                    {item.code} · {item.kind.toUpperCase()}
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>
-                    <span className="location-pin">⌖</span> {item.room}
-                  </p>
-                </div>
-                <span
-                  className={`schedule-state ${index === 0 ? 'up-next' : ''}`}
-                >
-                  {index === 0 ? 'Up next · 36 min' : 'Upcoming'}
-                </span>
+          <div className="schedule-layout">
+            <div className="weekly-timetable" aria-label="Sample weekly class timetable">
+              <div className="timetable-corner"><CalendarDays size={14} /></div>
+              {['Mon 7', 'Tue 8', 'Wed 9', 'Thu 10', 'Fri 11'].map((day) => (
+                <div className="timetable-day" key={day}><strong>{day.split(' ')[0]}</strong><span>DEC {day.split(' ')[1]}</span></div>
+              ))}
+              {Array.from({ length: 9 }, (_, i) => {
+                const hour = i + 8
+                return <div className="timetable-hour" style={{ gridColumn: 1, gridRow: i + 2 }} key={hour}>{hour <= 12 ? hour : hour - 12}{hour < 12 ? ' AM' : ' PM'}</div>
+              })}
+              {schedule.map((meeting) => {
+                const dayColumn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(meeting.day) + 2
+                const row = meeting.start - 8 + 2
+                return <button
+                  key={meeting.id}
+                  className={`timetable-event ${meeting.color} ${selectedMeetingId === meeting.id ? 'selected' : ''}`}
+                  style={{ gridColumn: dayColumn, gridRow: `${row} / span 1` }}
+                  onClick={() => setSelectedMeetingId(meeting.id)}
+                  aria-pressed={selectedMeetingId === meeting.id}
+                  aria-label={`${meeting.code}, ${meeting.day}, ${meeting.time}`}
+                ><strong>{meeting.code}</strong><span>{meeting.time}</span></button>
+              })}
+            </div>
+            <aside className="schedule-detail-column">
+              <article className="schedule-detail-card">
+                <div className="detail-card-heading"><span className="study-kicker">SELECTED CLASS</span><span className={`schedule-marker ${selectedMeeting.color}`} /></div>
+                <h3>{selectedMeeting.code} · {selectedMeeting.title}</h3>
+                <p>{selectedMeeting.day}, Dec {selectedMeeting.day === 'Mon' ? '7' : selectedMeeting.day === 'Tue' ? '8' : selectedMeeting.day === 'Wed' ? '9' : selectedMeeting.day === 'Thu' ? '10' : '11'} · {selectedMeeting.time}–{selectedMeeting.end}</p>
+                <p className="detail-room">⌖ {selectedMeeting.room}</p>
+                <span className="class-type-chip">{selectedMeeting.kind} · Sample schedule</span>
               </article>
-            ))}
+              <article className="schedule-detail-card assignment-detail-card">
+                <div className="detail-card-heading"><span className="study-kicker">ASSIGNMENT DETAIL</span><span className="deadline-chip">DUE TODAY</span></div>
+                <h3>Problem Set 8</h3>
+                <p>Today, 11:59 PM · ECE 252</p>
+                <p>Sample task · Not submitted</p>
+                <div className="detail-actions"><button className="study-button study-button-quiet compact" onClick={() => notify('Canvas links are unavailable in this demo')}><ArrowUpRight size={13} /> Canvas unavailable</button><button className="study-button study-button-primary compact" onClick={() => navigate('OmniTutor')}><BookOpen size={13} /> Plan study</button></div>
+              </article>
+            </aside>
           </div>
-          <div className="assignment-note">
-            <CircleHelp size={14} /> Schedule is sample data; no calendar or
-            Canvas connection is active.
-          </div>
+          <div className="assignment-note"><CircleHelp size={14} /> Weekly meetings are illustrative sample content; Canvas and calendar are not connected.</div>
         </div>
       )}
 

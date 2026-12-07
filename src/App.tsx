@@ -1,36 +1,21 @@
 import { isTauri, invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import {
-  ArrowRight,
-  ArrowUpRight,
   AudioLines,
   BatteryCharging,
   BatteryMedium,
   Bell,
   BellOff,
-  BookOpen,
+  CalendarDays,
   Check,
-  ChevronDown,
+  ChevronLeft,
   ChevronRight,
-  CircleHelp,
   Clock3,
-  Command,
-  Cpu,
-  GraduationCap,
-  LayoutGrid,
-  Maximize2,
-  Minimize2,
   Minus,
   Orbit,
-  ListTodo,
-  Pause,
   Pin,
-  Play,
   Search,
-  SkipForward,
-  Sun,
   Timer,
-  Volume2,
   X,
 } from 'lucide-react'
 import {
@@ -40,6 +25,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
 } from 'react'
 import { CommandPalette } from './CommandPalette'
 import {
@@ -55,6 +41,7 @@ import {
   type Tab,
 } from './model'
 import { Overview } from './Overview'
+import { QuickControls } from './QuickControls'
 
 const TutorView = lazy(() =>
   import('./modules/Study').then((module) => ({ default: module.TutorView })),
@@ -137,14 +124,13 @@ export function App() {
   const hasNativeSnapshot = useRef(false)
   const stage = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLElement>(null)
-  const island = useRef<HTMLButtonElement>(null)
+  const dashboardTabs = useRef<HTMLDivElement>(null)
+  const nextFocus = useRef<string | null>(null)
   const toastTimer = useRef<number>(0)
   const volumeTimer = useRef<number>(0)
   const volumeChangeId = useRef(0)
-  const shellMode =
-    (notice && mode === 'collapsed') || (palette && mode !== 'dashboard')
-      ? 'quick'
-      : mode
+  const presentation = notice && mode === 'collapsed' ? 'contextual' : mode
+  const shellMode = palette && mode !== 'dashboard' ? 'palette' : presentation
   const battery = native ? (status?.battery ?? null) : demoBattery
 
   useEffect(() => {
@@ -158,7 +144,16 @@ export function App() {
   }, [profile])
   useEffect(() => {
     content.current?.scrollTo(0, 0)
-  }, [tab])
+    dashboardTabs.current
+      ?.querySelector('[aria-selected="true"]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [tab, mode])
+
+  useEffect(() => {
+    if (!nextFocus.current) return
+    stage.current?.querySelector<HTMLElement>(nextFocus.current)?.focus()
+    nextFocus.current = null
+  }, [presentation])
   useEffect(
     () => () => {
       clearTimeout(toastTimer.current)
@@ -228,19 +223,57 @@ export function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      const shortcut = event.key.toLowerCase()
+      const paletteShortcut =
+        ((event.metaKey || event.ctrlKey) && shortcut === 'k') ||
+        (event.ctrlKey && event.altKey && shortcut === ' ')
+      if (paletteShortcut) {
         event.preventDefault()
-        setPalette((open) => !open)
+        if (!event.repeat) setPalette((open) => !open)
+        return
+      }
+      if (palette) return
+      if (
+        event.ctrlKey &&
+        event.altKey &&
+        (shortcut === 'o' || shortcut === 'd')
+      ) {
+        event.preventDefault()
+        if (event.repeat) return
+        setNotice(null)
+        const next =
+          shortcut === 'd'
+            ? 'dashboard'
+            : mode === 'collapsed'
+              ? 'quick'
+              : 'collapsed'
+        if (next !== mode) {
+          nextFocus.current = focusTarget(next)
+          setMode(next)
+        }
       }
       if (event.key === 'Escape') {
-        if (palette) return
+        if (
+          event.defaultPrevented ||
+          (event.target instanceof Element &&
+            event.target.closest('dialog[open]'))
+        )
+          return
         if (notice) {
           setNotice(null)
+          if (
+            mode === 'collapsed' &&
+            event.target instanceof Element &&
+            stage.current?.contains(event.target)
+          ) {
+            nextFocus.current = '.compact-trigger'
+          }
           return
         }
         if (mode !== 'collapsed') {
-          setMode('collapsed')
-          island.current?.focus()
+          const next = mode === 'dashboard' ? 'quick' : 'collapsed'
+          nextFocus.current = focusTarget(next)
+          setMode(next)
         }
       }
     }
@@ -397,15 +430,35 @@ export function App() {
     if (id === 'notification') previewNotification()
   }
 
-  function collapse() {
-    setMode('collapsed')
+  function setSurface(next: ShellMode, restoreFocus = false) {
+    if (restoreFocus) nextFocus.current = focusTarget(next)
+    setMode(next)
     setNotice(null)
-    island.current?.focus()
+  }
+
+  function navigateTabs(event: ReactKeyboardEvent<HTMLDivElement>) {
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End']
+    if (!keys.includes(event.key) || !(event.target instanceof HTMLElement))
+      return
+    const buttons = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+    )
+    const current = buttons.indexOf(event.target as HTMLButtonElement)
+    if (current === -1) return
+    event.preventDefault()
+    const last = buttons.length - 1
+    const next =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? last
+          : (current + (event.key === 'ArrowLeft' ? -1 : 1) + buttons.length) %
+            buttons.length
+    buttons[next]?.focus()
   }
 
   const scope = { notify, navigate }
   const focusRunning = focusEnd !== null
-  const track = tracks[trackIndex]
   const BatteryIcon = battery?.charging ? BatteryCharging : BatteryMedium
   const appHidden = fullscreen && preferences.fullscreen && !palette
 
@@ -415,6 +468,7 @@ export function App() {
       data-theme={preferences.theme}
       data-motion={preferences.reducedMotion ? 'reduced' : 'normal'}
       data-width={preferences.width}
+      data-presentation={presentation}
       style={{ '--accent': preferences.accent } as CSSProperties}
     >
       {appHidden ? (
@@ -423,63 +477,126 @@ export function App() {
           <kbd>K</kbd> to open.
         </div>
       ) : (
-        <div className={`shell-stage stage-${mode}`} ref={stage}>
-          <button
-            className="island"
-            ref={island}
-            aria-label={
-              mode === 'quick' ? 'Collapse island' : 'Open quick controls'
-            }
-            aria-expanded={mode === 'quick'}
-            onClick={() => {
-              setNotice(null)
-              setMode(mode === 'quick' ? 'collapsed' : 'quick')
-            }}
-          >
-            <span className="island-brand">
-              <Orbit size={16} strokeWidth={2.1} /> <span>OmniOS</span>
-            </span>
-            <span className="island-divider" />
-            <span className="island-status">
-              {preferences.dnd ? (
-                <>
-                  <BellOff size={14} />
-                  <span>DND</span>
-                </>
-              ) : focusRunning ? (
-                <>
-                  <Timer size={14} />
-                  <span>{formatTime(focusTime)}</span>
-                </>
-              ) : playing ? (
-                <>
-                  <AudioLines size={14} />
-                  <span>Playing</span>
-                </>
-              ) : (
-                <>
-                  <BatteryIcon size={17} />
-                  <span>{battery ? `${battery.percent}%` : '—'}</span>
-                </>
-              )}
-              <ChevronDown size={12} className="island-chevron" />
-            </span>
-          </button>
-
+        <div className="shell-stage" ref={stage}>
           <div
-            className={`shell-surface ${mode === 'dashboard' ? 'dashboard' : mode === 'quick' ? 'quick-panel' : 'surface-hidden'}`}
-            aria-hidden={mode === 'collapsed' || undefined}
+            className={`shell-surface shell-${presentation}${presentation === 'dashboard' ? ' dashboard' : presentation === 'quick' ? ' quick-panel' : ''}`}
+            data-shell-state={presentation}
           >
-            {mode === 'dashboard' ? (
+            {presentation === 'collapsed' && (
+              <button
+                className="island compact-trigger"
+                aria-label="Open quick controls"
+                aria-expanded={false}
+                onClick={() => setSurface('quick', true)}
+              >
+                <span className="island-brand">
+                  <Orbit size={18} strokeWidth={2} />
+                  <strong>OmniOS</strong>
+                </span>
+                <span className="island-status">
+                  {preferences.dnd ? (
+                    <>
+                      <BellOff size={14} /> DND
+                    </>
+                  ) : focusRunning ? (
+                    <>
+                      <Timer size={14} /> {formatTime(focusTime)}
+                    </>
+                  ) : playing ? (
+                    <>
+                      <AudioLines size={14} /> Playing
+                    </>
+                  ) : (
+                    <>
+                      <BatteryIcon size={17} />{' '}
+                      {battery ? `${battery.percent}%` : '—'}
+                    </>
+                  )}
+                </span>
+              </button>
+            )}
+
+            {presentation === 'contextual' && notice && (
+              <div className="context-content">
+                <button
+                  className="context-link"
+                  onClick={() => {
+                    setNotice(null)
+                    if (notice.key === 'next-class') openAcademics('Schedule')
+                    else setSurface('quick', true)
+                  }}
+                >
+                  <span className="subject-icon">
+                    {notice.key === 'next-class' ? (
+                      <CalendarDays size={20} />
+                    ) : (
+                      <Bell size={20} />
+                    )}
+                  </span>
+                  <span role="status">
+                    <small>
+                      {notice.key === 'next-class'
+                        ? 'Class reminder · Sample'
+                        : 'Focus timer'}
+                    </small>
+                    <strong>{notice.title}</strong>
+                    <small>{notice.detail}</small>
+                  </span>
+                  <ChevronRight size={15} className="context-chevron" />
+                </button>
+                <button
+                  className="icon-button"
+                  aria-label="Dismiss island notification"
+                  onClick={() => setSurface('collapsed', true)}
+                >
+                  <X size={16} />
+                </button>
+                <span className="context-progress" aria-hidden="true" />
+              </div>
+            )}
+
+            {presentation === 'quick' && (
+              <QuickControls
+                native={native}
+                battery={battery}
+                trackIndex={trackIndex}
+                trackTime={trackTime}
+                playing={playing}
+                volume={volume}
+                volumeAvailable={!native || status?.volume != null}
+                brightness={brightness}
+                focusTime={focusTime}
+                focusRunning={focusRunning}
+                profile={profile}
+                collapse={() => setSurface('collapsed', true)}
+                toggleMedia={() => setPlaying((previous) => !previous)}
+                skipMedia={skipMedia}
+                changeVolume={changeVolume}
+                setBrightness={setBrightness}
+                toggleFocus={toggleFocus}
+                navigate={navigate}
+                openAcademics={openAcademics}
+                openPalette={() => setPalette(true)}
+                openDashboard={() => setSurface('dashboard', true)}
+                notice={notice}
+                dismissNotice={() => setNotice(null)}
+              />
+            )}
+
+            {presentation === 'dashboard' && (
               <>
                 <header className="shell-header">
                   <div className="shell-brand">
-                    <span className="app-mark">
-                      <Orbit size={20} strokeWidth={2.05} />
-                    </span>
+                    <button
+                      className="icon-button quick-back"
+                      aria-label="Switch to quick controls"
+                      title="Quick controls"
+                      onClick={() => setSurface('quick', true)}
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <Orbit size={23} strokeWidth={2} />
                     <strong>OmniOS</strong>
-                    <span className="header-divider" />
-                    <span className="workspace-title">Personal workspace</span>
                   </div>
                   <div className="shell-actions">
                     <button
@@ -487,11 +604,10 @@ export function App() {
                       onClick={() => setPalette(true)}
                       aria-label="Open command palette"
                     >
-                      <Search size={15} />
+                      <Search size={16} />
                       <span>Search commands</span>
                       <kbd>Ctrl K</kbd>
                     </button>
-                    <span className="header-divider action-divider" />
                     <button
                       className="icon-button pin-button"
                       aria-label={
@@ -505,77 +621,67 @@ export function App() {
                         updatePreferences({ pinned: !preferences.pinned })
                       }
                     >
-                      <Pin size={16} />
-                    </button>
-                    <button
-                      className="icon-button quick-button"
-                      aria-label="Switch to quick controls"
-                      title="Quick controls"
-                      onClick={() => setMode('quick')}
-                    >
-                      <Minimize2 size={16} />
+                      <Pin size={17} />
                     </button>
                     <button
                       className="icon-button"
                       aria-label="Collapse dashboard"
                       title="Collapse dashboard"
-                      onClick={collapse}
+                      onClick={() => setSurface('collapsed', true)}
                     >
-                      <Minus size={19} />
+                      <Minus size={20} />
                     </button>
                   </div>
                 </header>
-                <div className="dashboard-layout">
-                  <aside className="sidebar">
-                    <nav aria-label="Dashboard navigation">
-                      {['Workspace', 'System'].map((group) => (
-                        <div className="nav-group" key={group}>
-                          <span className="nav-heading">{group}</span>
-                          {tabs
-                            .filter((item) => item.group === group)
-                            .map((item) => (
-                              <button
-                                key={item.name}
-                                className="nav-item"
-                                aria-current={
-                                  tab === item.name ? 'page' : undefined
-                                }
-                                onClick={() => navigate(item.name)}
-                              >
-                                <item.icon size={17} strokeWidth={1.72} />
-                                <span>{item.name}</span>
-                                {tab === item.name && (
-                                  <ChevronRight
-                                    className="nav-arrow"
-                                    size={13}
-                                  />
-                                )}
-                              </button>
-                            ))}
-                        </div>
-                      ))}
-                    </nav>
-                    <div className="sidebar-bottom">
+                <nav className="shell-nav" aria-label="Dashboard navigation">
+                  <div
+                    role="tablist"
+                    aria-label="Workspace views"
+                    ref={dashboardTabs}
+                    onKeyDown={navigateTabs}
+                  >
+                    {tabs.map((item) => (
                       <button
-                        className="sidebar-help"
-                        onClick={() => setPalette(true)}
+                        key={item.name}
+                        id={`tab-${item.name}`}
+                        className="nav-item"
+                        role="tab"
+                        aria-selected={tab === item.name}
+                        aria-controls="workspace-panel"
+                        tabIndex={tab === item.name ? 0 : -1}
+                        onClick={() => navigate(item.name)}
                       >
-                        <CircleHelp size={15} />
-                        <span>Quick commands</span>
+                        <item.icon size={16} strokeWidth={1.8} />
+                        <span>{item.name}</span>
                       </button>
-                      <div className="account">
-                        <span className="avatar">A</span>
-                        <span>
-                          <strong>Akshath</strong>
-                          <small>Personal workspace</small>
-                        </span>
-                      </div>
-                    </div>
-                  </aside>
-                  <main
-                    className={`dashboard-content ${tab === 'Overview' ? 'dashboard-overview' : 'module-content'}`}
-                    ref={content}
-                    aria-label={tab}
+                    ))}
+                  </div>
+                </nav>
+                {notice && (
+                  <div className="dashboard-notice">
+                    <span role="status">
+                      <Bell size={17} />
+                      <strong>{notice.title}</strong>
+                      <small>{notice.detail}</small>
+                    </span>
+                    <button
+                      className="icon-button"
+                      aria-label="Dismiss island notification"
+                      onClick={() => setNotice(null)}
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+                )}
+                <main
+                  className={`dashboard-content ${tab === 'Overview' ? 'dashboard-overview' : 'module-content'}`}
+                  ref={content}
+                  aria-label={tab}
+                >
+                  <div
+                    id="workspace-panel"
+                    role="tabpanel"
+                    aria-labelledby={`tab-${tab}`}
                   >
                     <Suspense
                       fallback={
@@ -592,13 +698,7 @@ export function App() {
                           focusTime={focusTime}
                           focusRunning={focusRunning}
                           toggleFocus={toggleFocus}
-                          trackIndex={trackIndex}
-                          trackTime={trackTime}
-                          playing={playing}
-                          toggleMedia={() =>
-                            setPlaying((previous) => !previous)
-                          }
-                          skipMedia={skipMedia}
+                          openQuick={() => setSurface('quick', true)}
                         />
                       )}
                       {tab === 'OmniTutor' && <TutorView {...scope} />}
@@ -634,166 +734,11 @@ export function App() {
                         />
                       )}
                     </Suspense>
-                  </main>
-                </div>
+                  </div>
+                </main>
               </>
-            ) : mode === 'quick' ? (
-              <>
-                <header className="quick-header">
-                  <div>
-                    <span className="app-mark">
-                      <Orbit size={17} />
-                    </span>
-                    <strong>Quick controls</strong>
-                    <span className="quick-live-label">
-                      {native ? 'Desktop' : 'Demo'}
-                    </span>
-                  </div>
-                  <span className="quick-battery">
-                    <BatteryIcon size={16} />
-                    {battery ? `${battery.percent}%` : '—'}
-                  </span>
-                  <button
-                    className="icon-button"
-                    aria-label="Open full dashboard"
-                    title="Open dashboard"
-                    onClick={() => setMode('dashboard')}
-                  >
-                    <Maximize2 size={16} />
-                  </button>
-                </header>
-                <div className="quick-content">
-                  <div className="quick-shortcuts">
-                    <button onClick={() => navigate('OmniTutor')}>
-                      <BookOpen size={18} /> <span>OmniTutor</span>
-                    </button>
-                    <button onClick={() => navigate('Deck')}>
-                      <LayoutGrid size={18} /> <span>Deck</span>
-                    </button>
-                    <button onClick={() => navigate('Legion')}>
-                      <Cpu size={18} /> <span>{profile}</span>
-                    </button>
-                    <button aria-pressed={focusRunning} onClick={toggleFocus}>
-                      <Timer size={18} />{' '}
-                      <span>
-                        {focusRunning ? formatTime(focusTime) : 'Focus'}
-                      </span>
-                    </button>
-                  </div>
-                  <div className="quick-grid">
-                    <div className="quick-slider-group">
-                      <label>
-                        <Volume2 size={16} />
-                        <input
-                          type="range"
-                          aria-label={native ? 'Windows volume' : 'Demo volume'}
-                          value={volume}
-                          disabled={native && status?.volume == null}
-                          onChange={(event) =>
-                            changeVolume(Number(event.target.value))
-                          }
-                          style={{ '--fill': `${volume}%` } as CSSProperties}
-                        />
-                        <span>
-                          {native && status?.volume == null
-                            ? '—'
-                            : `${volume}%`}
-                        </span>
-                      </label>
-                      <label>
-                        <Sun size={16} />
-                        <input
-                          type="range"
-                          aria-label="Demo brightness"
-                          value={brightness}
-                          disabled={native}
-                          onChange={(event) =>
-                            setBrightness(Number(event.target.value))
-                          }
-                          style={
-                            { '--fill': `${brightness}%` } as CSSProperties
-                          }
-                        />
-                        <span>{native ? '—' : `${brightness}%`}</span>
-                      </label>
-                    </div>
-                    <div className="quick-media">
-                      <span
-                        className={`subject-icon album-icon ${track.color}`}
-                      >
-                        <AudioLines size={17} />
-                      </span>
-                      <div>
-                        <strong>{track.name}</strong>
-                        <small>Demo media</small>
-                      </div>
-                      <button
-                        className="icon-button"
-                        onClick={() => setPlaying((previous) => !previous)}
-                        aria-label={
-                          playing ? 'Pause demo track' : 'Play demo track'
-                        }
-                      >
-                        {playing ? <Pause size={14} /> : <Play size={14} />}
-                      </button>
-                      <button
-                        className="icon-button quick-skip"
-                        onClick={() => skipMedia(1)}
-                        aria-label="Next demo track"
-                      >
-                        <SkipForward size={14} />
-                      </button>
-                    </div>
-                  </div>
-                  <button
-                    className="quick-class"
-                    onClick={() => openAcademics('Schedule')}
-                  >
-                    <span className="subject-icon purple">
-                      <GraduationCap size={19} />
-                    </span>
-                    <span>
-                      <strong>ECE 252 · Next class</strong>
-                      <small>11:00 AM · Engineering Hall 1800 · Demo</small>
-                    </span>
-                    <ArrowUpRight size={15} />
-                  </button>
-                </div>
-                <footer className="quick-footer">
-                  <button onClick={() => setPalette(true)}>
-                    <Command size={14} /> Commands
-                  </button>
-                  <button onClick={() => openAcademics('Assignments')}>
-                    <ListTodo size={14} /> Assignments
-                  </button>
-                  <button onClick={() => setMode('dashboard')}>
-                    Dashboard <ArrowRight size={14} />
-                  </button>
-                </footer>
-              </>
-            ) : null}
+            )}
           </div>
-
-          {notice && (
-            <div className={`island-notice notice-${mode}`} role="status">
-              <span className="app-mark">
-                <Bell size={18} />
-              </span>
-              <div>
-                <strong>{notice.title}</strong>
-                <span>
-                  <Clock3 size={12} /> {notice.detail}
-                </span>
-              </div>
-              <button
-                className="icon-button"
-                aria-label="Dismiss island notification"
-                onClick={() => setNotice(null)}
-              >
-                <X size={16} />
-              </button>
-            </div>
-          )}
         </div>
       )}
       {toast && (
@@ -819,4 +764,10 @@ export function App() {
       )}
     </div>
   )
+}
+
+function focusTarget(mode: ShellMode) {
+  if (mode === 'quick') return '.quick-header .icon-button'
+  if (mode === 'dashboard') return '.nav-item[aria-selected="true"]'
+  return '.compact-trigger'
 }

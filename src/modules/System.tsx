@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import {
   Activity,
   BatteryCharging,
@@ -69,7 +69,7 @@ const profiles: {
     detail: 'Maximum demo performance',
     icon: Gamepad2,
     tint: 'orange',
-    mode: 'Extreme',
+    mode: 'Performance',
     fan: 'High',
     battery: 'Plugged in',
   },
@@ -84,23 +84,22 @@ const profiles: {
   },
 ]
 
-function SectionHeading({
-  eyebrow,
-  title,
-  children,
-}: {
-  eyebrow: string
-  title: string
-  children?: React.ReactNode
-}) {
+function Trend({ values, tone = 'violet' }: { values: number[]; tone?: string }) {
+  const width = 150
+  const height = 30
+  const gradientId = useId()
+  const min = Math.min(...values)
+  const span = Math.max(...values) - min || 1
+  const points = values
+    .map((value, index) => `${(index / (values.length - 1)) * width},${height - 3 - ((value - min) / span) * (height - 8)}`)
+    .join(' ')
+  const id = `trend-${tone}-${gradientId.replaceAll(':', '')}`
   return (
-    <div className="sys-section-heading">
-      <div>
-        <span className="sys-eyebrow">{eyebrow}</span>
-        <h2>{title}</h2>
-      </div>
-      {children}
-    </div>
+    <svg className={`sys-trend ${tone}`} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id={id} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="currentColor" stopOpacity=".26" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></linearGradient></defs>
+      <polygon points={`0,${height} ${points} ${width},${height}`} fill={`url(#${id})`} />
+      <polyline points={points} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    </svg>
   )
 }
 
@@ -109,197 +108,99 @@ export function LegionView({
   profile,
   setProfile,
 }: Props & { profile: string; setProfile: (profile: string) => void }) {
-  const [fanMode, setFanMode] = useState('Auto')
+  const [fanMode, setFanMode] = useState('Balanced')
   const [gpuMode, setGpuMode] = useState('Hybrid')
   const active = profiles.find((item) => item.name === profile) ?? profiles[1]
-  const ActiveIcon = active.icon
   const chooseProfile = (name: Profile) => {
     setProfile(name)
+    setFanMode(profiles.find((item) => item.name === name)?.mode ?? 'Balanced')
     notify(`${name} profile selected`)
   }
   return (
     <section className="system-view legion-view">
       <div className="sys-page-top">
         <div>
-          <div className="sys-kicker">
-            <span className="sys-kicker-dot" /> LEGION CONTROL
-          </div>
-          <h1>Legion controls</h1>
-          <p>Preview performance profiles and hardware controls.</p>
+          <div className="sys-kicker"><span className="sys-kicker-dot" /> LEGION CONTROL</div>
+          <h1>Legion 7i</h1>
+          <p>Hardware controls · Example device capabilities</p>
         </div>
-        <div className="sys-live-pill">
-          <span className="sys-pulse" /> DEMO TELEMETRY
-        </div>
-      </div>
-      <section className="sys-hero-card">
-        <div className="sys-hero-glow" />
-        <div className="sys-device-mark">
-          <Laptop size={23} strokeWidth={1.7} />
-        </div>
-        <div className="sys-hero-copy">
-          <span className="sys-eyebrow">LENOVO LEGION · DEMO DEVICE</span>
-          <h2>Legion 7i</h2>
-          <p>Profile changes apply to this preview.</p>
-        </div>
-        <div className="sys-hero-status">
-          <span className="sys-status-dot" /> Prototype ready
-        </div>
-      </section>
-
-      <SectionHeading eyebrow="WORK MODES" title="Choose a profile">
-        <span className="sys-section-note">
-          <ShieldCheck size={14} /> Local preview only
-        </span>
-      </SectionHeading>
-      <div className="sys-profile-grid">
-        {profiles.map((item) => {
-          const Icon = item.icon
-          const selected = item.name === active.name
-          return (
-            <button
-              key={item.name}
-              className={`sys-profile-card ${selected ? 'is-selected' : ''}`}
-              onClick={() => chooseProfile(item.name)}
-              aria-pressed={selected}
-            >
-              <div className={`sys-profile-icon ${item.tint}`}>
-                <Icon size={19} />
-              </div>
-              <div className="sys-profile-check">
-                {selected && <Check size={14} />}
-              </div>
-              <strong>{item.name}</strong>
-              <span>{item.detail}</span>
-              <div className="sys-card-foot">
-                <span>{item.mode}</span>
-                <span>{item.battery}</span>
-              </div>
-            </button>
-          )
-        })}
-      </div>
-
-      <SectionHeading eyebrow="SYSTEM SNAPSHOT" title="At a glance">
-        <span className="sys-demo-tag">SIMULATED VALUES</span>
-      </SectionHeading>
-      <div className="sys-telemetry-grid">
-        <div className="sys-stat-card">
-          <div className="sys-stat-head">
-            <span>CPU</span>
-            <Cpu size={16} />
-          </div>
-          <strong>
-            42<span>%</span>
-          </strong>
-          <div className="sys-meter">
-            <i style={{ width: '42%' }} />
-          </div>
-          <small>
-            3.8 GHz <em>·</em> 8 cores
-          </small>
-        </div>
-        <div className="sys-stat-card">
-          <div className="sys-stat-head">
-            <span>GPU</span>
-            <Activity size={16} />
-          </div>
-          <strong>
-            18<span>%</span>
-          </strong>
-          <div className="sys-meter blue">
-            <i style={{ width: '18%' }} />
-          </div>
-          <small>
-            1.2 GHz <em>·</em> Hybrid graphics
-          </small>
-        </div>
-        <div className="sys-stat-card">
-          <div className="sys-stat-head">
-            <span>THERMALS</span>
-            <Fan size={16} />
-          </div>
-          <strong>
-            54<span>°C</span>
-          </strong>
-          <div className="sys-meter green">
-            <i style={{ width: '54%' }} />
-          </div>
-          <small>
-            Fan <em>·</em> {fanMode}
-          </small>
-        </div>
-        <div className="sys-stat-card">
-          <div className="sys-stat-head">
-            <span>BATTERY</span>
-            <BatteryCharging size={16} />
-          </div>
-          <strong>
-            84<span>%</span>
-          </strong>
-          <div className="sys-meter green">
-            <i style={{ width: '84%' }} />
-          </div>
-          <small>
-            {active.battery} <em>·</em> Charging
-          </small>
+        <div className="sys-header-badges">
+          <span className="sys-ac-badge"><i /> On AC</span>
+          <span className="sys-live-pill"><span className="sys-pulse" /> Sample telemetry</span>
         </div>
       </div>
-
-      <SectionHeading eyebrow="QUICK TUNING" title="Fine-tune this session" />
-      <div className="sys-tuning-card">
-        <div className="sys-tuning-row">
-          <div className="sys-tuning-icon violet">
-            <Fan size={17} />
+      <div className="sys-telemetry-grid" aria-label="Sample hardware telemetry">
+        <div className="sys-stat-card">
+          <div className="sys-stat-head">
+            <span>CPU</span><Cpu size={15} />
           </div>
-          <div className="sys-tuning-copy">
-            <strong>Thermal mode</strong>
-            <span>Fan curve preview</span>
-          </div>
-          <div className="sys-segmented">
-            {['Auto', 'Quiet', 'Cool'].map((mode) => (
-              <button
-                key={mode}
-                className={fanMode === mode ? 'active' : ''}
-                onClick={() => {
-                  setFanMode(mode)
-                  notify(`Thermal preview set to ${mode}`)
-                }}
-              >
-                {mode}
-              </button>
-            ))}
-          </div>
+          <strong>48<span>°C</span></strong>
+          <small>18% utilization</small>
+          <Trend values={[23, 27, 24, 33, 30, 41, 35, 30, 34, 28, 29]} tone="blue" />
         </div>
-        <div className="sys-tuning-divider" />
-        <div className="sys-tuning-row">
-          <div className="sys-tuning-icon blue">
-            <Zap size={17} />
+        <div className="sys-stat-card">
+          <div className="sys-stat-head">
+            <span>GPU</span><Activity size={15} />
           </div>
-          <div className="sys-tuning-copy">
-            <strong>Graphics mode</strong>
-            <span>GPU routing preview</span>
-          </div>
-          <div className="sys-segmented">
-            {['Hybrid', 'Discrete'].map((mode) => (
-              <button
-                key={mode}
-                className={gpuMode === mode ? 'active' : ''}
-                onClick={() => {
-                  setGpuMode(mode)
-                  notify(`Graphics preview set to ${mode}`)
-                }}
-              >
-                {mode}
-              </button>
-            ))}
-          </div>
+          <strong>42<span>°C</span></strong>
+          <small>5% utilization</small>
+          <Trend values={[24, 32, 19, 24, 28, 39, 31, 40, 32, 28, 35]} />
         </div>
+        <div className="sys-stat-card">
+          <div className="sys-stat-head">
+            <span>BATTERY</span><BatteryCharging size={15} />
+          </div>
+          <strong>84<span>%</span></strong>
+          <small>Plugged in · Conservation on</small>
+          <Trend values={[60, 60, 60, 72, 72, 72, 72, 72, 72, 72, 72]} tone="green" />
+        </div>
+        <div className="sys-stat-card">
+          <div className="sys-stat-head">
+            <span>MEMORY</span><Monitor size={15} />
+          </div>
+          <strong>12.4<span> GB</span></strong>
+          <small>of 32 GB installed</small>
+          <Trend values={[25, 25, 28, 42, 39, 44, 51, 48, 46, 48, 49]} tone="violet" />
+        </div>
+      </div>
+      <div className="sys-legion-columns">
+        <div className="sys-legion-main-column">
+          <section className="sys-control-panel">
+            <div className="sys-panel-heading"><div><span className="sys-eyebrow">THERMAL MODE</span><h2>How it should feel</h2></div><span className="sys-mode-pill">{fanMode}</span></div>
+            <div className="sys-thermal-options">
+              {[
+                { label: 'Quiet', detail: 'Lower system noise' },
+                { label: 'Balanced', detail: 'Active mode' },
+                { label: 'Performance', detail: 'Higher power' },
+              ].map(({ label, detail }) => <button key={label} className={`sys-thermal-option ${fanMode === label ? 'selected' : ''}`} onClick={() => { setFanMode(label); notify(`Thermal preview set to ${label}`) }} aria-pressed={fanMode === label}><strong>{label}</strong><span>{detail}</span>{fanMode === label && <Check size={14} />}</button>)}
+            </div>
+          </section>
+          <section className="sys-control-panel sys-activity-panel">
+            <div className="sys-panel-heading"><div><span className="sys-eyebrow">ACTIVITY PROFILES</span><h2>Switch your setup</h2></div><span className="sys-section-note"><ShieldCheck size={14} /> Local preview</span></div>
+            <div className="sys-profile-grid">
+              {profiles.map((item) => {
+                const Icon = item.icon
+                const selected = item.name === active.name
+                return <button key={item.name} className={`sys-profile-card ${selected ? 'is-selected' : ''}`} onClick={() => chooseProfile(item.name)} aria-pressed={selected}>
+                  <Icon size={14} /><strong>{item.name}</strong>{selected && <Check className="sys-profile-check" size={13} />}
+                </button>
+              })}
+            </div>
+            <p className="sys-profile-description">{active.detail} <span>·</span> Estimated {active.battery}</p>
+          </section>
+        </div>
+        <section className="sys-control-panel sys-device-panel">
+          <div className="sys-panel-heading"><div><span className="sys-eyebrow">LEGION 7i</span><h2>Device settings</h2></div><Laptop size={17} /></div>
+          <div className="sys-device-row"><BatteryCharging size={15} /><div><strong>Battery conservation</strong><span>Read back from device</span></div><span className="sys-demo-switch"><i /></span></div>
+          <div className="sys-device-row"><Monitor size={15} /><div><strong>Display refresh rate</strong><span>Internal display</span></div><span className="sys-value-chip">165 Hz</span></div>
+          <div className="sys-device-row"><Zap size={15} /><div><strong>GPU mode</strong><span>{gpuMode} · Changes require reboot</span></div><button className="sys-review-button" onClick={() => { setGpuMode(gpuMode === 'Hybrid' ? 'Discrete' : 'Hybrid'); notify(`Graphics preview set to ${gpuMode === 'Hybrid' ? 'Discrete' : 'Hybrid'}`) }}>Review</button></div>
+          <div className="sys-device-row"><Fan size={15} /><div><strong>Fan speed</strong><span>Sensor unavailable on sample device</span></div><span className="sys-value-chip muted">Unavailable</span></div>
+        </section>
       </div>
       <div className="sys-hardware-note">
         <CircleHelp size={16} />
         <span>
-          <strong>Real hardware access unavailable.</strong> These controls use
-          sample data. Lenovo Legion Toolkit is unavailable in this workspace.
+          <strong>Design prototype · Illustrative data.</strong> These controls and telemetry are sample data; no Legion hardware provider is connected and no device settings are changed.
         </span>
       </div>
     </section>
@@ -380,8 +281,10 @@ export function SettingsView({
         </button>
       </div>
 
-      <SectionHeading eyebrow="APPEARANCE" title="Look and feel" />
-      <section className="sys-settings-card">
+      <div className="sys-settings-grid">
+      <section className="sys-settings-group">
+        <div className="sys-settings-group-heading"><div><span className="sys-eyebrow">APPEARANCE</span><h2>Look and feel</h2></div><Palette size={17} /></div>
+        <section className="sys-settings-card">
         <div className="sys-setting-intro">
           <div className="sys-setting-icon violet">
             <Palette size={18} />
@@ -428,10 +331,12 @@ export function SettingsView({
             ))}
           </div>
         </div>
+        </section>
       </section>
 
-      <SectionHeading eyebrow="BEHAVIOR" title="Your workspace" />
-      <section className="sys-settings-card sys-behavior-card">
+      <section className="sys-settings-group">
+        <div className="sys-settings-group-heading"><div><span className="sys-eyebrow">BEHAVIOR</span><h2>Your workspace</h2></div><Settings2 size={17} /></div>
+        <section className="sys-settings-card sys-behavior-card">
         <div className="sys-setting-line">
           <div className="sys-line-icon">
             <Sparkles size={16} />
@@ -542,7 +447,9 @@ export function SettingsView({
             }
           />
         </div>
+        </section>
       </section>
+      </div>
       <div className="sys-settings-foot">
         <Wifi size={15} />
         <span>

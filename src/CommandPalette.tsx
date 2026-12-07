@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowUp,
   Calculator,
+  ChevronRight,
   CornerDownLeft,
   Search,
 } from 'lucide-react'
@@ -16,15 +17,17 @@ export function CommandPalette({ onClose, runCommand }: Props) {
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
   const normalized = query.trim().toLowerCase()
-  const results = commands.filter((command) =>
-    normalized
-      .split(/\s+/)
-      .every((word) =>
-        `${command.label} ${command.detail} ${command.id}`
-          .toLowerCase()
-          .includes(word),
-      ),
-  )
+  const results = commands
+    .filter((command) =>
+      normalized
+        .split(/\s+/)
+        .every((word) =>
+          `${command.label} ${command.detail} ${command.id}`
+            .toLowerCase()
+            .includes(word),
+        ),
+    )
+    .slice(0, 12)
   const calculation = simpleCalculation(normalized)
   const active = results[Math.min(index, results.length - 1)]
 
@@ -61,7 +64,10 @@ export function CommandPalette({ onClose, runCommand }: Props) {
     <dialog
       className="command-dialog"
       ref={dialog}
-      onCancel={onClose}
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
       aria-label="Command palette"
       onClick={(event) => {
         if (event.target === dialog.current) onClose()
@@ -90,6 +96,11 @@ export function CommandPalette({ onClose, runCommand }: Props) {
           </button>
         </div>
         <div className="command-results">
+          {results.length > 0 && (
+            <p className="command-results-label">
+              {normalized ? 'Matching commands' : 'Workspace commands'}
+            </p>
+          )}
           {calculation !== null && (
             <div className="calculation-result">
               <Calculator size={18} />
@@ -110,9 +121,15 @@ export function CommandPalette({ onClose, runCommand }: Props) {
               <span className="command-icon">
                 <command.icon size={17} />
               </span>
-              <strong>{command.label}</strong>
-              <span>{command.detail}</span>
-              {command === active && <CornerDownLeft size={15} />}
+              <span>
+                <strong>{command.label}</strong>
+                <small>{command.detail}</small>
+              </span>
+              {command === active ? (
+                <CornerDownLeft size={15} />
+              ) : (
+                <ChevronRight size={15} />
+              )}
             </button>
           ))}
         </div>

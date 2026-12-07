@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 function nav(page: Page, label: string) {
   return page
     .getByRole('navigation', { name: 'Dashboard navigation' })
-    .getByRole('button', { name: label, exact: true })
+    .getByRole('tab', { name: label, exact: true })
 }
 
 test('expands through the island states, operates controls, and respects pinning', async ({
@@ -40,11 +40,11 @@ test('expands through the island states, operates controls, and respects pinning
   await expect(page.getByRole('main')).toHaveCount(0)
 
   for (let click = 0; click < 8; click += 1)
-    await page.locator('.island').click()
+    await page.keyboard.press('Control+Alt+o')
   await expect(
     page.getByRole('button', { name: 'Open quick controls' }),
   ).toBeVisible()
-  await page.locator('.island').click()
+  await page.getByRole('button', { name: 'Open quick controls' }).click()
   await page.keyboard.press('Escape')
   await expect(
     page.getByRole('button', { name: 'Open quick controls' }),
@@ -270,22 +270,54 @@ test.describe('scaled desktop with animations', () => {
     reducedMotion: 'no-preference',
   })
 
-  test('keeps the island centered through rapid transitions', async ({ page }) => {
+  test('keeps the island centered through rapid transitions', async ({
+    page,
+  }) => {
     await page.goto('/')
     await expect(page.getByRole('main', { name: 'Overview' })).toBeVisible()
-    const island = page.locator('.island')
-    const initial = (await island.boundingBox())!
-    const x = initial.x + initial.width / 2
-    const y = initial.y + initial.height / 2
+    const surface = page.locator('.shell-surface')
+    const initial = (await surface.boundingBox())!
+    const centerX = initial.x + initial.width / 2
 
-    for (let index = 0; index < 7; index += 1) await page.mouse.click(x, y)
+    await page.getByRole('button', { name: 'Collapse dashboard' }).click()
+    for (let index = 0; index < 7; index += 1) {
+      await page.keyboard.press('Control+Alt+o')
+    }
 
-    await expect(page.getByText('Quick controls', { exact: true })).toBeVisible()
+    await expect(
+      page.getByText('Quick controls', { exact: true }),
+    ).toBeVisible()
+    await expect
+      .poll(async () => Math.round((await surface.boundingBox())?.width ?? 0))
+      .toBe(568)
+    const quick = (await surface.boundingBox())!
+    expect(quick.x + quick.width / 2).toBeCloseTo(centerX, 0)
+    expect(quick.y).toBeCloseTo(initial.y, 0)
     await page.getByRole('button', { name: 'Open full dashboard' }).click()
     await expect(page.getByRole('main', { name: 'Overview' })).toBeVisible()
-    const final = (await island.boundingBox())!
-    expect(final.x + final.width / 2).toBeCloseTo(x, 0)
-    expect(final.y + final.height / 2).toBeCloseTo(y, 0)
+    const final = (await surface.boundingBox())!
+    expect(final.x + final.width / 2).toBeCloseTo(centerX, 0)
+    expect(final.y).toBeCloseTo(initial.y, 0)
     expect(await page.evaluate(() => window.devicePixelRatio)).toBe(1.25)
   })
+})
+
+test('moves focus along the workspace tabs and unwinds the shell with Escape', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await nav(page, 'Overview').focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(nav(page, 'OmniTutor')).toBeFocused()
+  await expect(nav(page, 'Overview')).toHaveAttribute('aria-selected', 'true')
+  await page.keyboard.press('Enter')
+  await expect(nav(page, 'OmniTutor')).toHaveAttribute('aria-selected', 'true')
+  await page.keyboard.press('End')
+  await expect(nav(page, 'Settings')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('Quick controls', { exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(
+    page.getByRole('button', { name: 'Open quick controls' }),
+  ).toBeFocused()
 })

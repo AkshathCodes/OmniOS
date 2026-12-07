@@ -79,6 +79,7 @@ function SectionHeading({
 
 export function DeckView({ notify, navigate, runCommand }: ViewProps) {
   const [pinned, setPinned] = useState(loadDeck)
+  const [selected, setSelected] = useState<CommandId | null>(() => pinned[0] ?? null)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [lastRun, setLastRun] = useState('No command run this session')
   const registry = deckCommands
@@ -93,7 +94,12 @@ export function DeckView({ notify, navigate, runCommand }: ViewProps) {
     setLastRun(`Ran “${command.label}”`)
     notify(`OmniDeck: ${command.label}`)
   }
-  const remove = (id: CommandId) => update(pinned.filter((item) => item !== id))
+  const remove = (id: CommandId) => {
+    const next = pinned.filter((item) => item !== id)
+    update(next)
+    if (selected === id) setSelected(next[0] ?? null)
+  }
+  const selectedCommand = commands.find((command) => command.id === selected)
   return (
     <section className="wf-page" data-testid="deck-view">
       <SectionHeading
@@ -159,6 +165,7 @@ export function DeckView({ notify, navigate, runCommand }: ViewProps) {
                     data-testid={`deck-pick-${command.id}`}
                     onClick={() => {
                       update([...pinned, command.id])
+                      setSelected(command.id)
                     }}
                   >
                     <Icon size={17} />
@@ -184,7 +191,10 @@ export function DeckView({ notify, navigate, runCommand }: ViewProps) {
         }
       />
       {pinned.length ? (
-        <div className="wf-command-grid">
+        <div className="wf-deck-layout">
+        <section className="wf-deck-panel">
+          <div className="wf-panel-head"><h2>Study desk</h2><span>{pinned.length} pinned</span></div>
+          <div className="wf-command-grid">
           {pinned.map((id, i) => {
             const command = commands.find((item) => item.id === id)
             if (!command) return null
@@ -196,6 +206,19 @@ export function DeckView({ notify, navigate, runCommand }: ViewProps) {
                 data-testid={`deck-command-${id}`}
               >
                 <button
+                  className={`wf-command-select ${selected === id ? 'is-selected' : ''}`}
+                  aria-pressed={selected === id}
+                  onClick={() => setSelected(id)}
+                >
+                  <div
+                    className={`wf-command-icon tone-${['violet', 'blue', 'amber', 'mint'][i % 4]}`}
+                  >
+                    <Icon size={19} />
+                  </div>
+                  <div className="wf-command-title">{command.label}</div>
+                  <div className="wf-command-detail">{command.detail}</div>
+                </button>
+                <button
                   className="wf-remove-command"
                   aria-label={`Unpin ${command.label}`}
                   title="Unpin command"
@@ -203,19 +226,24 @@ export function DeckView({ notify, navigate, runCommand }: ViewProps) {
                 >
                   <X size={13} />
                 </button>
-                <div
-                  className={`wf-command-icon tone-${['violet', 'blue', 'amber', 'mint'][i % 4]}`}
-                >
-                  <Icon size={19} />
-                </div>
-                <div className="wf-command-title">{command.label}</div>
-                <div className="wf-command-detail">{command.detail}</div>
                 <button className="wf-command-run" onClick={() => launch(id)}>
                   <Play size={12} /> Run <ChevronRight size={14} />
                 </button>
               </article>
             )
           })}
+          </div>
+        </section>
+        <aside className="wf-detail-panel" aria-live="polite">
+          <div className="wf-panel-head"><h2>Selected key</h2><span className="wf-status-pill">Local action</span></div>
+          {selectedCommand ? <>
+            <div className="wf-selected-command"><div className="wf-command-icon tone-violet"><selectedCommand.icon size={19}/></div><div><strong>{selectedCommand.label}</strong><span>{selectedCommand.detail}</span></div></div>
+            <div className="wf-detail-line"><span>Action</span><strong>{selectedCommand.tab ? `Open ${selectedCommand.tab}` : selectedCommand.label}</strong></div>
+            <div className="wf-detail-line"><span>Behavior</span><strong>Runs from local command registry</strong></div>
+            <button className="wf-button wf-button--primary wf-detail-run" onClick={() => launch(selectedCommand.id)}><Play size={13}/> Run selected command</button>
+          </> : <div className="wf-empty"><Command size={18}/> Select a pinned key to inspect it.</div>}
+          <p className="wf-detail-footnote">Commands are local demo actions. No shell or external app launch is configured.</p>
+        </aside>
         </div>
       ) : (
         <div className="wf-empty-panel">
@@ -371,28 +399,23 @@ export function AutomationView({ notify }: ViewProps) {
         title="Automation library"
         action={<span className="wf-muted-count">{rules.length} rules</span>}
       />
+      <div className="wf-automation-layout">
       <div className="wf-flow-list">
-        {rules.map((rule) => (
+        {rules.map((rule, index) => (
           <article
             className="wf-flow-row"
             key={rule.id}
             data-testid={`automation-rule-${rule.id}`}
           >
             <div className="wf-flow-icon tone-violet">
-              <Clock3 size={18} />
+              <span className="wf-step-number">{String(index + 1).padStart(2, '0')}</span>
             </div>
             <div className="wf-flow-main">
               <strong>{rule.name}</strong>
               <div className="wf-flow-logic">
-                <span>
-                  <i>MANUAL</i>
-                  {rule.trigger}
-                </span>
+                <span><i>TRIGGER</i>{rule.trigger}</span>
                 <ArrowRight size={13} />
-                <span>
-                  <i>LOCAL</i>
-                  {rule.action}
-                </span>
+                <span><i>ACTION</i>{rule.action}</span>
               </div>
             </div>
             <span
@@ -435,19 +458,13 @@ export function AutomationView({ notify }: ViewProps) {
           </article>
         ))}
       </div>
-      {result && (
-        <div
-          className="wf-run-result"
-          role="status"
-          data-testid="automation-result"
-        >
-          <Check size={15} />
-          <span>{result}</span>
-          <button aria-label="Dismiss result" onClick={() => setResult('')}>
-            <X size={14} />
-          </button>
-        </div>
-      )}
+      <aside className="wf-detail-panel wf-automation-result" aria-live="polite">
+        <div className="wf-panel-head"><h2>Dry run result</h2><span className="wf-status-pill">Preview</span></div>
+        {result ? <div className="wf-run-result" role="status" data-testid="automation-result"><Check size={15}/><span>{result}</span><button aria-label="Dismiss result" onClick={() => setResult('')}><X size={14}/></button></div> : <div className="wf-dry-run-idle"><div className="wf-dry-run-mark"><Play size={15}/></div><strong>Ready to preview</strong><span>Choose Run on an enabled rule to see its local result here.</span></div>}
+        <div className="wf-detail-line"><span>Side effects</span><strong>None</strong></div>
+        <div className="wf-detail-line"><span>Trigger mode</span><strong>Manual only</strong></div>
+      </aside>
+      </div>
       {!rules.length && (
         <div className="wf-empty-panel">
           <Workflow size={20} />
@@ -547,30 +564,18 @@ export function AppsView({ navigate }: ViewProps) {
           {visible.length} of {apps.length}
         </span>
       </div>
+      <div className="wf-apps-layout">
       {visible.length ? (
-        <div className="wf-app-grid">
+        <div className="wf-app-list">
           {visible.map(({ name, kind, desc, icon: Icon, tone, tab }) => (
             <article
               className="wf-app-card"
               key={name}
               data-testid={`app-card-${tab.toLowerCase()}`}
             >
-              <div className="wf-app-card-top">
-                <div className={`wf-app-icon tone-${tone}`}>
-                  <Icon size={20} />
-                </div>
-              </div>
-              <div className="wf-app-kind">BUILT-IN · {kind}</div>
-              <h3>{name}</h3>
-              <p>{desc}</p>
-              <div className="wf-app-card-bottom">
-                <span className="wf-app-status">
-                  <i /> MODULE
-                </span>
-                <button className="wf-launch" onClick={() => navigate(tab)}>
-                  Open <ArrowRight size={14} />
-                </button>
-              </div>
+              <div className="wf-app-row-icon"><div className={`wf-app-icon tone-${tone}`}><Icon size={20}/></div></div>
+              <div className="wf-app-row-copy"><div className="wf-app-kind">BUILT-IN · {kind}</div><h3>{name}</h3><p>{desc}</p></div>
+              <button className="wf-launch" onClick={() => navigate(tab)}>Open <ArrowRight size={14}/></button>
             </article>
           ))}
         </div>
@@ -587,6 +592,14 @@ export function AppsView({ navigate }: ViewProps) {
           </button>
         </div>
       )}
+      <aside className="wf-detail-panel wf-apps-info">
+        <div className="wf-panel-head"><h2>App catalog</h2><span className="wf-status-pill">Built-in</span></div>
+        <p>These entries are dashboard modules in this prototype. Opening one changes the selected workspace tab.</p>
+        <div className="wf-detail-line"><span>Modules listed</span><strong>{apps.length}</strong></div>
+        <div className="wf-detail-line"><span>External connections</span><strong>Not configured</strong></div>
+        <div className="wf-extension-note"><Sparkles size={15}/><span>Extension support is a future concept. There is no plugin installer in this view.</span></div>
+      </aside>
+      </div>
       <div className="wf-apps-caption">
         <Layers3 size={13} /> These entries open OmniOS dashboard modules; they
         are not separate installed applications.

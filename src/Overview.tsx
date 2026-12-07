@@ -1,26 +1,21 @@
 import {
-  Activity,
   ArrowDownRight,
   ArrowRight,
-  ArrowUpRight,
-  AudioLines,
   BatteryCharging,
+  BatteryMedium,
   BookOpen,
   CalendarDays,
   ChevronRight,
   Clock3,
-  Cpu,
-  Gamepad2,
-  GraduationCap,
+  Headphones,
+  LayoutGrid,
+  ListTodo,
   MapPin,
+  Moon,
   Pause,
   Play,
-  SkipBack,
-  SkipForward,
-  Timer,
-  Zap,
 } from 'lucide-react'
-import { formatTime, tracks, type Tab } from './model'
+import { formatTime, type Tab } from './model'
 
 type OverviewProps = {
   navigate: (tab: Tab) => void
@@ -31,319 +26,265 @@ type OverviewProps = {
   focusTime: number
   focusRunning: boolean
   toggleFocus: () => void
-  trackIndex: number
-  trackTime: number
-  playing: boolean
-  toggleMedia: () => void
-  skipMedia: (direction: number) => void
+  openQuick: () => void
 }
 
+const classes = [
+  {
+    title: 'Introduction to Computer Engineering',
+    course: 'ECE 252',
+    time: '11:00 AM',
+    room: 'Engineering Hall 1800',
+    tone: 'violet',
+  },
+  {
+    title: 'Programming III',
+    course: 'COMP SCI 400',
+    time: '1:20 PM',
+    room: 'Computer Sciences 1240',
+    tone: 'blue',
+  },
+  {
+    title: 'Elementary Matrix & Linear Algebra',
+    course: 'MATH 340',
+    time: '3:30 PM',
+    room: 'Van Vleck B130',
+    tone: 'green',
+  },
+]
 const assignments = [
   {
     title: 'Problem Set 8',
     course: 'ECE 252',
-    kind: 'Assignment',
-    deadline: 'Today',
-    color: 'purple',
+    deadline: 'Due today',
+    tone: 'amber',
   },
   {
     title: 'Hash Tables Lab',
     course: 'COMP SCI 400',
-    kind: 'Lab',
-    deadline: 'Tue, Dec 8',
-    color: 'blue',
+    deadline: 'Dec 8',
+    tone: 'violet',
   },
   {
     title: 'Midterm Review',
     course: 'MATH 340',
-    kind: 'Study task',
-    deadline: 'Thu, Dec 10',
-    color: 'green',
+    deadline: 'Dec 10',
+    tone: 'blue',
   },
 ]
 
-function SectionLink({
-  onClick,
-  children,
-}: {
-  onClick: () => void
-  children: string
-}) {
-  return (
-    <button className="section-link" onClick={onClick}>
-      {children}
-      <ArrowUpRight size={13} />
-    </button>
-  )
-}
-
-export function Overview(props: OverviewProps) {
-  const {
-    navigate,
-    openAcademics,
-    profile,
-    battery,
-    native,
-    focusTime,
-    focusRunning,
-    toggleFocus,
-    trackIndex,
-    trackTime,
-    playing,
-    toggleMedia,
-    skipMedia,
-  } = props
-  const track = tracks[trackIndex]
+export function Overview({
+  navigate,
+  openAcademics,
+  profile,
+  battery,
+  native,
+  focusTime,
+  focusRunning,
+  toggleFocus,
+  openQuick,
+}: OverviewProps) {
+  const BatteryIcon = battery?.charging ? BatteryCharging : BatteryMedium
 
   return (
     <div className="overview">
-      <section className="welcome" aria-label="Daily overview">
-        <div className="welcome-body">
-          <div className="welcome-date">
-            <CalendarDays size={14} />{' '}
-            <time dateTime="2026-12-07">Monday, December 7</time>
-          </div>
+      <header className="overview-heading">
+        <div>
           <h1>Good morning, Akshath.</h1>
-          <p>Your next class is in 36 minutes.</p>
-          <div className="welcome-actions">
-            <button className="primary-button" onClick={toggleFocus}>
-              {focusRunning ? <Pause size={15} /> : <Timer size={15} />}
-              {focusRunning ? 'Pause focus' : 'Start focus'}
-            </button>
-            <button
-              className="welcome-secondary"
-              onClick={() => openAcademics('Schedule')}
-            >
-              View schedule <ArrowRight size={14} />
-            </button>
-          </div>
+          <p>
+            <time dateTime="2026-12-07T10:24:00-06:00">
+              Monday, December 7 · 10:24 AM
+            </time>
+          </p>
         </div>
-      </section>
-
-      <div className="overview-grid">
-        <section
-          className="overview-card next-class"
-          aria-labelledby="next-class-title"
-        >
-          <div className="overview-card-top">
-            <h2 id="next-class-title">
-              <CalendarDays size={16} /> Next class
-            </h2>
-            <SectionLink onClick={() => openAcademics('Schedule')}>
-              Schedule
-            </SectionLink>
-          </div>
-          <button
-            className="class-entry"
-            onClick={() => openAcademics('Schedule')}
-          >
-            <span className="subject-icon purple">
-              <GraduationCap size={22} strokeWidth={1.6} />
-            </span>
-            <span className="class-name">
-              <span className="class-code">
-                ECE 252 <span /> LECTURE
-              </span>
-              <strong>Introduction to Computer Engineering</strong>
-            </span>
-            <span className="class-countdown">In 36 min</span>
-          </button>
-          <div className="class-meta">
-            <span>
-              <Clock3 size={14} /> 11:00 AM – 11:50 AM
-            </span>
-            <span>
-              <MapPin size={14} /> Engineering Hall 1800
-            </span>
-          </div>
-        </section>
-
-        <section
-          className="overview-card legion-overview"
-          aria-labelledby="legion-status-title"
-        >
-          <div className="overview-card-top">
-            <h2 id="legion-status-title">
-              <Activity size={16} /> Legion status
-            </h2>
-            <SectionLink onClick={() => navigate('Legion')}>
-              Controls
-            </SectionLink>
-          </div>
-          <div className="legion-metrics">
-            <div className="metric">
-              <span>
-                <Cpu size={13} /> CPU
-              </span>
-              <strong>
-                {native ? '—' : '42°'}
-                {!native && <small>C</small>}
-              </strong>
-              <div className="metric-track">
-                <i style={{ width: native ? 0 : '42%' }} />
-              </div>
-            </div>
-            <div className="metric">
-              <span>
-                <Gamepad2 size={13} /> GPU
-              </span>
-              <strong>
-                {native ? '—' : '39°'}
-                {!native && <small>C</small>}
-              </strong>
-              <div className="metric-track">
-                <i style={{ width: native ? 0 : '39%' }} />
-              </div>
-            </div>
-            <div className="metric">
-              <span>
-                <BatteryCharging size={13} /> Battery
-              </span>
-              <strong>
-                {battery?.percent ?? '—'}
-                {battery && <small>%</small>}
-              </strong>
-              <div className="metric-track battery-track">
-                <i style={{ width: `${battery?.percent ?? 0}%` }} />
-              </div>
-            </div>
-          </div>
-          <div className="legion-meta">
-            <span>
-              <i /> {profile} profile
-            </span>
-            <span>
-              <Zap size={13} />{' '}
-              {battery
-                ? battery.pluggedIn
-                  ? 'Plugged in'
-                  : 'On battery'
-                : 'Battery unavailable'}
-            </span>
-          </div>
-        </section>
-
-        <section
-          className="overview-card assignment-card"
-          aria-labelledby="assignments-title"
-        >
-          <div className="overview-card-top">
-            <h2 id="assignments-title">
-              <BookOpen size={16} /> Upcoming assignments
-            </h2>
-            <SectionLink onClick={() => openAcademics('Assignments')}>
-              View all
-            </SectionLink>
-          </div>
-          <div className="assignment-list">
-            {assignments.map((assignment) => (
-              <button
-                className="assignment-row"
-                key={assignment.title}
-                onClick={() => openAcademics('Assignments')}
-              >
-                <span className={`assignment-mark ${assignment.color}`} />
-                <span className="assignment-title">
-                  <strong>{assignment.title}</strong>
-                  <span>
-                    {assignment.course} <i /> {assignment.kind}
-                  </span>
-                </span>
-                <span
-                  className={`assignment-date ${assignment.deadline === 'Today' ? 'due-today' : ''}`}
-                >
-                  {assignment.deadline}
-                </span>
-                <ChevronRight className="assignment-arrow" size={14} />
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <div className="overview-stack">
+        <span className="status-tag sample-tag">
+          <span /> Sample workspace
+        </span>
+      </header>
+      <div className="overview-columns">
+        <div className="overview-column">
           <section
-            className="overview-card focus-overview"
-            aria-labelledby="focus-title"
+            className="overview-panel class-spotlight"
+            aria-labelledby="next-class-heading"
           >
-            <div className="small-widget-main">
-              <span className="subject-icon purple">
-                <Timer size={21} strokeWidth={1.7} />
+            <div className="panel-heading">
+              <span className="panel-label">
+                <CalendarDays size={15} /> Next class
               </span>
-              <div>
-                <h2 id="focus-title">Focus timer</h2>
-                <p>
-                  {focusRunning ? 'Session in progress' : '25-minute session'}
-                </p>
-              </div>
+              <span className="status-tag accent-tag">In 36 min</span>
             </div>
-            <div className="widget-side">
-              <strong>{formatTime(focusTime)}</strong>
+            <h2 id="next-class-heading">
+              ECE 252 <span>·</span> Computer Engineering
+            </h2>
+            <div className="spotlight-footer">
+              <div className="class-metadata">
+                <span>
+                  <Clock3 size={14} /> 11:00–11:50 AM
+                </span>
+                <span>
+                  <MapPin size={14} /> Engineering Hall 1800
+                </span>
+              </div>
               <button
-                className="round-action"
-                onClick={toggleFocus}
-                aria-label={focusRunning ? 'Pause timer' : 'Start timer'}
+                className="surface-button accented-button"
+                onClick={() => openAcademics('Schedule')}
               >
-                {focusRunning ? <Pause size={14} /> : <Play size={14} />}
+                <ArrowRight size={15} /> View schedule
               </button>
             </div>
           </section>
 
           <section
-            className="overview-card media-overview"
-            aria-labelledby="media-title"
+            className="overview-panel"
+            aria-labelledby="today-schedule-heading"
           >
-            <div className="small-widget-main">
-              <span className={`subject-icon album-icon ${track.color}`}>
-                <AudioLines size={22} strokeWidth={1.6} />
+            <div className="panel-heading">
+              <h2 id="today-schedule-heading">Today’s schedule</h2>
+              <span className="status-tag">3 classes</span>
+            </div>
+            <ul className="schedule-preview">
+              {classes.map((lesson) => (
+                <li key={lesson.course}>
+                  <button onClick={() => openAcademics('Schedule')}>
+                    <time>{lesson.time}</time>
+                    <span className={`overview-stripe tone-${lesson.tone}`} />
+                    <span className="lesson-description">
+                      <strong>{lesson.course}</strong>
+                      <small>{lesson.title}</small>
+                    </span>
+                    <span className="lesson-room">{lesson.room}</span>
+                    <ChevronRight size={14} className="schedule-chevron" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section
+            className="overview-panel overview-actions"
+            aria-labelledby="quick-actions-heading"
+          >
+            <div className="panel-heading">
+              <h2 id="quick-actions-heading">Quick actions</h2>
+              <small className="focus-clock">
+                {focusRunning && (
+                  <>
+                    <span className="status-dot" /> Session in progress
+                  </>
+                )}{' '}
+                <strong>{formatTime(focusTime)}</strong>
+              </small>
+            </div>
+            <div className="overview-action-buttons">
+              <button className="surface-button" onClick={toggleFocus}>
+                {focusRunning ? <Pause size={15} /> : <Moon size={15} />}
+                {focusRunning ? 'Pause focus' : 'Start focus'}
+              </button>
+              <button
+                className="surface-button"
+                onClick={() => navigate('Deck')}
+              >
+                <LayoutGrid size={15} /> Open OmniDeck
+              </button>
+              <button className="surface-button" onClick={openQuick}>
+                <Headphones size={15} /> Media controls
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div className="overview-column">
+          <section
+            className="overview-panel"
+            aria-labelledby="assignments-heading"
+          >
+            <div className="panel-heading">
+              <h2 id="assignments-heading">Assignments</h2>
+              <button
+                className="status-tag tag-button"
+                onClick={() => openAcademics('Assignments')}
+              >
+                3 upcoming <ChevronRight size={12} />
+              </button>
+            </div>
+            <ul className="overview-assignments">
+              {assignments.map((assignment) => (
+                <li key={assignment.title}>
+                  <button onClick={() => openAcademics('Assignments')}>
+                    <ListTodo size={16} className={`tone-${assignment.tone}`} />
+                    <span>
+                      <strong>{assignment.title}</strong>
+                      <small>{assignment.course}</small>
+                    </span>
+                    <span
+                      className={`status-tag ${assignment.tone === 'amber' ? 'attention-tag' : ''}`}
+                    >
+                      {assignment.deadline}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section
+            className="overview-panel overview-tutor"
+            aria-labelledby="tutor-heading"
+          >
+            <div className="panel-heading">
+              <h2 id="tutor-heading">OmniTutor</h2>
+            </div>
+            <div className="tutor-preview">
+              <span className="subject-icon">
+                <BookOpen size={20} />
               </span>
-              <div>
-                <h2 id="media-title">{track.name}</h2>
-                <p>
-                  {track.artist} <span className="track-demo">· Demo</span>
-                </p>
-              </div>
+              <span>
+                <strong>Review a recent topic</strong>
+                <small>Open the sample session history</small>
+              </span>
             </div>
-            <div className="media-controls">
-              <button
-                onClick={() => skipMedia(-1)}
-                aria-label="Previous demo track"
-              >
-                <SkipBack size={15} />
-              </button>
-              <button
-                className="round-action media-play"
-                onClick={toggleMedia}
-                aria-label={playing ? 'Pause demo track' : 'Play demo track'}
-              >
-                {playing ? <Pause size={15} /> : <Play size={15} />}
-              </button>
-              <button onClick={() => skipMedia(1)} aria-label="Next demo track">
-                <SkipForward size={15} />
-              </button>
-            </div>
-            <div
-              className="media-progress"
-              role="progressbar"
-              aria-label="Demo track progress"
-              aria-valuenow={trackTime}
-              aria-valuemax={track.duration}
-              aria-valuemin={0}
+            <button
+              className="surface-button accented-button"
+              onClick={() => navigate('OmniTutor')}
             >
-              <i style={{ width: `${(trackTime / track.duration) * 100}%` }} />
+              <Play size={14} /> Open OmniTutor
+            </button>
+          </section>
+
+          <section
+            className="overview-panel overview-legion"
+            aria-labelledby="legion-heading"
+          >
+            <div className="panel-heading">
+              <h2 id="legion-heading">Legion 7i</h2>
+              <button
+                className="status-tag positive-tag tag-button"
+                onClick={() => navigate('Legion')}
+              >
+                {profile} <ChevronRight size={12} />
+              </button>
+            </div>
+            <div className="overview-metrics">
+              <span>
+                CPU <strong>{native ? '—' : '48°C'}</strong>
+              </span>
+              <span>
+                GPU <strong>{native ? '—' : '42°C'}</strong>
+              </span>
+              <span>
+                <BatteryIcon size={16} />
+                <strong>{battery ? `${battery.percent}%` : '—'}</strong>
+              </span>
             </div>
           </section>
         </div>
       </div>
-
       <footer className="overview-footer">
         <span>
-          <span className="footer-dot" />{' '}
-          {native
-            ? 'Desktop host · Demo workspace'
-            : 'Demo workspace · Sample data'}
+          <span className="status-dot" /> Sample data
         </span>
         <button onClick={() => navigate('Settings')}>
-          Workspace preferences <ArrowDownRight size={12} />
+          Workspace preferences <ArrowDownRight size={13} />
         </button>
       </footer>
     </div>

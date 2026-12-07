@@ -52,7 +52,9 @@ fn set_island_state<R: Runtime>(
     };
     let (width, height) = match state.as_str() {
         "collapsed" => (220.0, 54.0),
-        "quick" => (460.0, 360.0),
+        "contextual" => (406.0, 110.0),
+        "quick" => (584.0, 470.0),
+        "palette" => (670.0, 520.0),
         "dashboard" => (dashboard_width, 820.0),
         _ => return Err("Unknown island state".into()),
     };

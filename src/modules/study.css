@@ -63,7 +63,7 @@
 }
 
 .study-view .study-heading h1 {
-  font-size: 26px;
+  font-size: 29px;
   letter-spacing: -0.04em;
   line-height: 1;
   margin: 0 0 8px;
@@ -71,7 +71,7 @@
 }
 
 .study-view .study-heading p {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
 }
@@ -172,7 +172,7 @@
 
 .study-view .tutor-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.07fr) minmax(320px, 0.93fr);
+  grid-template-columns: minmax(0, 1.58fr) minmax(300px, 0.92fr);
   gap: 14px;
 }
 
@@ -181,13 +181,13 @@
 }
 
 .study-view .tutor-start-panel h2 {
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: -0.025em;
   margin: 18px 0 6px;
 }
 
 .study-view .panel-description {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.55;
   margin: 0 0 21px;
@@ -228,7 +228,7 @@
   border: 0;
   background: transparent;
   width: 100%;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .study-view .study-input-wrap input::placeholder,
@@ -308,6 +308,93 @@
   margin-bottom: 11px;
 }
 
+.study-view .concept-preview {
+  margin: 12px 0 13px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 12% 90%, #8056df12, transparent 55%),
+    color-mix(in srgb, var(--bg) 40%, transparent);
+}
+
+.study-view .concept-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.study-view .concept-preview-head h3 {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.study-view .concept-chip {
+  padding: 5px 7px;
+  border: 1px solid #9f7afa3d;
+  border-radius: 7px;
+  background: #9674fa14;
+  color: #c5b5ff;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.study-view .address-map {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 11px 0 8px;
+  border: 1px solid #8f79ce35;
+  border-radius: 9px;
+  background-image: radial-gradient(#8d78ce42 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.study-view .address-map span {
+  padding: 7px 9px;
+  border: 1px solid #9c82df64;
+  border-radius: 7px;
+  background: #171522;
+  color: #d4c8ff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.study-view .address-map i {
+  width: 14px;
+  height: 1px;
+  background: #a58bef;
+}
+
+.study-view .concept-caption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.study-view .concept-caption svg {
+  color: #b09afa;
+}
+
+.study-view .recent-sessions-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2px 5px;
+}
+
+.study-view .recent-sessions-title > span:last-child {
+  color: var(--subtle);
+  font-size: 9px;
+}
+
 .study-view .icon-button {
   width: 30px;
   height: 30px;
@@ -332,7 +419,7 @@
   border: 0;
   border-top: 1px solid var(--line);
   background: transparent;
-  padding: 12px 2px;
+  padding: 10px 2px;
   gap: 11px;
 }
 
@@ -1472,6 +1559,248 @@
   background: #987aff14;
 }
 
+.study-view .schedule-view-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.study-view .schedule-view-heading h2 {
+  margin: 5px 0 0;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+
+.study-view .schedule-source-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.study-view .schedule-source-label .source-dot {
+  width: 6px;
+  height: 6px;
+  background: #9f7afa;
+  box-shadow: 0 0 9px #9f7afa70;
+}
+
+.study-view .schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 286px;
+  align-items: start;
+  gap: 12px;
+}
+
+.study-view .weekly-timetable {
+  display: grid;
+  grid-template-columns: 52px repeat(5, minmax(72px, 1fr));
+  grid-template-rows: 34px repeat(9, 44px);
+  position: relative;
+  min-width: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--bg) 46%, transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.study-view .weekly-timetable::before {
+  position: absolute;
+  content: '';
+  inset: 34px 0 0 52px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 43px, var(--line) 43px, var(--line) 44px);
+}
+
+.study-view .timetable-corner,
+.study-view .timetable-day,
+.study-view .timetable-hour {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+}
+
+.study-view .timetable-corner {
+  justify-content: center;
+  color: var(--subtle);
+  border-right: 1px solid var(--line);
+}
+
+.study-view .timetable-day {
+  justify-content: space-between;
+  padding: 0 8px;
+  border-right: 1px solid var(--line);
+  background: #ffffff03;
+}
+
+.study-view .timetable-day strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.study-view .timetable-day span {
+  color: var(--subtle);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+}
+
+.study-view .timetable-hour {
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 5px;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.study-view .timetable-event {
+  position: relative;
+  z-index: 2;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 3px 4px;
+  padding: 5px 6px;
+  border: 1px solid #a68af14e;
+  border-left: 3px solid #a68af1;
+  border-radius: 7px;
+  background: linear-gradient(130deg, #7659c535, #7659c514);
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.study-view .timetable-event:hover,
+.study-view .timetable-event.selected {
+  border-color: #b3a0ff;
+  background: linear-gradient(130deg, #8062dd55, #8062dd1c);
+  transform: translateY(-1px);
+}
+
+.study-view .timetable-event.blue {
+  border-color: #78a5ee54;
+  border-left-color: #78a5ee;
+  background: linear-gradient(130deg, #5884cc35, #5884cc13);
+}
+
+.study-view .timetable-event.amber {
+  border-color: #d6a75f54;
+  border-left-color: #d6a75f;
+  background: linear-gradient(130deg, #a5783235, #a5783213);
+}
+
+.study-view .timetable-event strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.study-view .timetable-event span {
+  color: var(--muted);
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.study-view .schedule-detail-column {
+  display: grid;
+  gap: 10px;
+}
+
+.study-view .schedule-detail-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel);
+}
+
+.study-view .detail-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.study-view .detail-card-heading .schedule-marker {
+  width: 5px;
+  height: 20px;
+}
+
+.study-view .schedule-detail-card h3 {
+  margin: 12px 0 7px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 620;
+}
+
+.study-view .schedule-detail-card p {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.study-view .schedule-detail-card .detail-room {
+  color: var(--text);
+}
+
+.study-view .class-type-chip,
+.study-view .deadline-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 7px;
+  padding: 5px 7px;
+  border: 1px solid #9a7bea42;
+  border-radius: 6px;
+  background: #9573e914;
+  color: #c0adff;
+  font-size: 9px;
+}
+
+.study-view .deadline-chip {
+  margin: 0;
+  border-color: #e9a85c48;
+  background: #e9a85c13;
+  color: #e8b678;
+  letter-spacing: 0.04em;
+}
+
+.study-view .detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.study-view .detail-actions .study-button {
+  gap: 5px;
+  min-height: 34px;
+  height: auto;
+  padding: 6px 8px;
+  font-size: 9px;
+}
+
+.study-view .assignment-detail-card {
+  background: radial-gradient(ellipse at 95% 0, #8b68e710, transparent 55%), var(--panel);
+}
+
 .study-view .course-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1562,5 +1891,68 @@
 @media (max-width: 900px) {
   .study-view .study-heading h1 {
     font-size: 24px;
+  }
+}
+
+.study-view button:focus-visible,
+.study-view input:focus-visible {
+  outline: 2px solid #b6a2ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .study-view .tutor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-view .tutor-chat-panel {
+    grid-column: auto;
+  }
+
+  .study-view .schedule-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-view .schedule-detail-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .study-view .study-heading h1 {
+    font-size: 25px;
+  }
+
+  .study-view .tutor-chat-panel {
+    flex-wrap: wrap;
+  }
+
+  .study-view .chat-context {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .study-view .chat-messages {
+    order: 3;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  .study-view .chat-composer {
+    flex-basis: 100%;
+  }
+
+  .study-view .schedule-detail-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-view .schedule-view-heading h2 {
+    font-size: 18px;
+  }
+
+  .study-view .schedule-source-label {
+    font-size: 8px;
+    padding: 6px 7px;
   }
 }
