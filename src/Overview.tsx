@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import {
   ArrowDownRight,
   ArrowRight,
@@ -266,10 +267,22 @@ export function Overview({
             </div>
             <div className="overview-metrics">
               <span>
-                CPU <strong>{native ? '—' : '48°C'}</strong>
+                <small>CPU</small>
+                <strong>{native ? '—' : '48°C'}</strong>
+                <i
+                  className="overview-meter"
+                  aria-hidden="true"
+                  style={{ '--level': native ? '0%' : '48%' } as CSSProperties}
+                />
               </span>
               <span>
-                GPU <strong>{native ? '—' : '42°C'}</strong>
+                <small>GPU</small>
+                <strong>{native ? '—' : '42°C'}</strong>
+                <i
+                  className="overview-meter"
+                  aria-hidden="true"
+                  style={{ '--level': native ? '0%' : '42%' } as CSSProperties}
+                />
               </span>
               <span>
                 <BatteryIcon size={16} />

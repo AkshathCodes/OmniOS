@@ -1,0 +1,610 @@
+/* OmniTutor (Study.tsx → TutorView). Everything is scoped under .tutor-view. */
+
+.tutor-view .study-heading {
+  margin-bottom: 22px;
+  align-items: center;
+}
+
+.tutor-view .study-heading .study-eyebrow {
+  display: inline-flex;
+  height: 24px;
+  margin-bottom: 10px;
+  padding: 0 10px;
+  gap: 7px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--muted);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+}
+
+.tutor-view .study-live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--tone-study);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--tone-study) 60%, transparent);
+}
+
+.tutor-view .study-heading h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+
+.tutor-view .study-heading p {
+  font-size: var(--text-body);
+  color: var(--muted);
+}
+
+.tutor-view .study-button-quiet {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border-color: var(--hairline);
+  background: var(--raised);
+  font-size: var(--text-meta);
+}
+
+.tutor-view .study-button-quiet:hover {
+  background: var(--panel-hover);
+}
+
+.tutor-view .tutor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(300px, 0.92fr);
+  gap: 12px;
+}
+
+.tutor-view .study-panel {
+  padding: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+}
+
+.tutor-view .panel-topline {
+  gap: 8px;
+}
+
+.tutor-view .panel-icon {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--tone-study);
+  background: color-mix(in srgb, var(--tone-study) 14%, transparent);
+}
+
+.tutor-view .panel-icon.purple,
+.tutor-view .panel-icon.slate {
+  color: var(--tone-study);
+  background: color-mix(in srgb, var(--tone-study) 14%, transparent);
+}
+
+.tutor-view .study-kicker {
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+}
+
+.tutor-view .demo-tag {
+  margin-left: auto;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* start panel */
+
+.tutor-view .tutor-start-panel h2 {
+  font-size: var(--text-section);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 16px 0 6px;
+}
+
+.tutor-view .panel-description {
+  font-size: var(--text-body);
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 18px;
+  max-width: 490px;
+}
+
+.tutor-view .study-label {
+  display: block;
+  color: var(--subtle);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.tutor-view .study-input-wrap {
+  height: 48px;
+  border: 1px solid var(--hairline);
+  background: var(--raised);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  color: var(--muted);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.tutor-view .study-input-wrap:focus-within,
+.tutor-view .chat-composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tutor-view .study-input-wrap input,
+.tutor-view .chat-composer input {
+  color: var(--text);
+  outline: 0;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  font-size: var(--text-body);
+}
+
+.tutor-view .study-input-wrap input::placeholder,
+.tutor-view .chat-composer input::placeholder {
+  color: var(--subtle);
+}
+
+.tutor-view .mode-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tutor-view .mode-option {
+  min-height: 60px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--muted) !important;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  text-align: left;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.tutor-view .mode-option:hover {
+  background: var(--panel-hover);
+}
+
+.tutor-view .mode-option > svg:first-child {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--tone-study) 14%, transparent);
+  color: var(--tone-study);
+}
+
+.tutor-view .mode-option > span {
+  min-width: 0;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.tutor-view .mode-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text) !important;
+}
+
+.tutor-view .mode-option.selected > svg:last-child {
+  color: var(--accent-text);
+  width: 16px;
+  height: 16px;
+}
+
+.tutor-view .start-session {
+  width: 100%;
+  height: 48px;
+  margin-top: 20px;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #0b0b10 !important;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: none;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.tutor-view .start-session:hover {
+  background: color-mix(in srgb, var(--accent) 88%, #ffffff);
+}
+
+.tutor-view .start-session span {
+  margin-left: auto;
+  font-size: 17px;
+}
+
+.tutor-view .study-footnote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--subtle);
+  font-size: 11px;
+}
+
+.tutor-view .study-footnote svg {
+  color: var(--subtle);
+  flex: none;
+}
+
+/* side panel */
+
+.tutor-view .tutor-side-panel {
+  padding: 16px;
+}
+
+.tutor-view .tutor-side-panel .panel-topline {
+  margin-bottom: 12px;
+}
+
+.tutor-view .concept-preview {
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+
+.tutor-view .concept-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tutor-view .concept-preview-head h3 {
+  margin: 4px 0 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.tutor-view .concept-chip {
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--tone-study) 14%, transparent);
+  color: var(--tone-study);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tutor-view .address-map {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.tutor-view .address-map span {
+  padding: 6px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tutor-view .address-map i {
+  width: 12px;
+  height: 1px;
+  background: var(--tone-study);
+}
+
+.tutor-view .concept-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tutor-view .concept-caption svg {
+  color: var(--tone-study);
+}
+
+.tutor-view .recent-sessions-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2px 4px;
+}
+
+.tutor-view .recent-sessions-title > span:last-child {
+  color: var(--subtle);
+  font-size: var(--text-label);
+}
+
+.tutor-view .lesson-row {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  background: transparent;
+  padding: 10px 6px;
+  margin: 0 -6px;
+  width: calc(100% + 12px);
+  border-radius: var(--radius-sm);
+  gap: 11px;
+  transition: background 180ms ease;
+}
+
+.tutor-view .lesson-row:hover {
+  background: var(--panel-hover);
+}
+
+.tutor-view .lesson-row:hover .row-arrow {
+  color: var(--text);
+  transform: translate(2px, -2px);
+}
+
+.tutor-view .lesson-mark,
+.tutor-view .lesson-mark.violet,
+.tutor-view .lesson-mark.blue,
+.tutor-view .lesson-mark.amber {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  flex: none;
+  color: var(--tone-study);
+  background: color-mix(in srgb, var(--tone-study) 14%, transparent);
+}
+
+.tutor-view .lesson-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tutor-view .lesson-info strong {
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+
+.tutor-view .lesson-info small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tutor-view .lesson-info i {
+  color: var(--subtle);
+  font-style: normal;
+  padding: 0 2px;
+}
+
+.tutor-view .row-arrow {
+  color: var(--subtle);
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+/* chat panel */
+
+.tutor-view .tutor-chat-panel {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  min-height: 0;
+}
+
+.tutor-view .chat-context {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+
+.tutor-view .chat-context > div {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tutor-view .chat-context strong {
+  font-size: var(--text-body);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tutor-view .chat-context small {
+  font-size: var(--text-meta);
+  color: var(--muted);
+}
+
+.tutor-view .chat-messages {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  max-height: 300px;
+  padding: 4px 2px;
+  overflow: auto;
+}
+
+.tutor-view .chat-bubble {
+  align-self: flex-end;
+  max-width: 78%;
+  padding: 9px 14px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tutor-view .tutor-placeholder-answer {
+  align-self: flex-start;
+  max-width: 86%;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.45;
+}
+
+.tutor-view .tutor-placeholder-answer svg {
+  color: var(--tone-study);
+  flex: none;
+  margin-top: 2px;
+}
+
+.tutor-view .chat-composer {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 18px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--muted);
+  flex: 1;
+  min-width: 0;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.tutor-view .chat-composer input {
+  font-size: var(--text-body);
+}
+
+.tutor-view .chat-composer button {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #0b0b10;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: background 180ms ease;
+}
+
+.tutor-view .chat-composer button:hover {
+  background: color-mix(in srgb, var(--accent) 88%, #ffffff);
+}
+
+.tutor-view .chat-composer button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* keep the Academics course stripes working (shared, not tutor-specific) */
+
+.study-view .purple-stripe {
+  background: #a187ff;
+}
+
+.study-view .blue-stripe {
+  background: #6da4ef;
+}
+
+.study-view .amber-stripe {
+  background: #e4b563;
+}
+
+@media (max-width: 960px) {
+  .tutor-view .tutor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .tutor-view .study-heading {
+    align-items: flex-start;
+  }
+
+  .tutor-view .mode-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tutor-view .mode-option {
+    min-height: 52px;
+  }
+
+  .tutor-view .chat-bubble {
+    max-width: 92%;
+  }
+
+  .tutor-view .tutor-placeholder-answer {
+    max-width: 96%;
+  }
+
+  .tutor-view .chat-composer {
+    height: 48px;
+  }
+}

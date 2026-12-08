@@ -18,12 +18,13 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
-  Sun,
   Wifi,
   Zap,
 } from 'lucide-react'
 import type { Preferences as PreferenceSet } from '../model'
 import './system.css'
+import './legion.css'
+import './settings.css'
 
 type Profile = 'College' | 'Balanced' | 'Engineering' | 'Gaming' | 'Focus'
 type Props = { notify: (message: string) => void }
@@ -84,7 +85,7 @@ const profiles: {
   },
 ]
 
-function Trend({ values, tone = 'violet' }: { values: number[]; tone?: string }) {
+function Trend({ values, tone = 'system' }: { values: number[]; tone?: string }) {
   const width = 150
   const height = 30
   const gradientId = useId()
@@ -136,7 +137,7 @@ export function LegionView({
           </div>
           <strong>48<span>°C</span></strong>
           <small>18% utilization</small>
-          <Trend values={[23, 27, 24, 33, 30, 41, 35, 30, 34, 28, 29]} tone="blue" />
+          <Trend values={[23, 27, 24, 33, 30, 41, 35, 30, 34, 28, 29]} tone="system" />
         </div>
         <div className="sys-stat-card">
           <div className="sys-stat-head">
@@ -144,7 +145,7 @@ export function LegionView({
           </div>
           <strong>42<span>°C</span></strong>
           <small>5% utilization</small>
-          <Trend values={[24, 32, 19, 24, 28, 39, 31, 40, 32, 28, 35]} />
+          <Trend values={[24, 32, 19, 24, 28, 39, 31, 40, 32, 28, 35]} tone="system" />
         </div>
         <div className="sys-stat-card">
           <div className="sys-stat-head">
@@ -152,7 +153,7 @@ export function LegionView({
           </div>
           <strong>84<span>%</span></strong>
           <small>Plugged in · Conservation on</small>
-          <Trend values={[60, 60, 60, 72, 72, 72, 72, 72, 72, 72, 72]} tone="green" />
+          <Trend values={[60, 60, 60, 72, 72, 72, 72, 72, 72, 72, 72]} tone="calm" />
         </div>
         <div className="sys-stat-card">
           <div className="sys-stat-head">
@@ -160,7 +161,7 @@ export function LegionView({
           </div>
           <strong>12.4<span> GB</span></strong>
           <small>of 32 GB installed</small>
-          <Trend values={[25, 25, 28, 42, 39, 44, 51, 48, 46, 48, 49]} tone="violet" />
+          <Trend values={[25, 25, 28, 42, 39, 44, 51, 48, 46, 48, 49]} tone="system" />
         </div>
       </div>
       <div className="sys-legion-columns">
@@ -251,12 +252,11 @@ export function SettingsView({
   const themes: {
     key: PreferenceSet['theme']
     label: string
-    icon: typeof Moon
   }[] = [
-    { key: 'dark', label: 'Dark', icon: Moon },
-    { key: 'light', label: 'Light', icon: Sun },
-    { key: 'oled', label: 'OLED', icon: Monitor },
-    { key: 'system', label: 'System', icon: Laptop },
+    { key: 'dark', label: 'Dark' },
+    { key: 'light', label: 'Light' },
+    { key: 'oled', label: 'OLED' },
+    { key: 'system', label: 'System' },
   ]
   const accents = [
     { name: 'Violet', color: '#aa91ff' },
@@ -295,14 +295,14 @@ export function SettingsView({
           </div>
         </div>
         <div className="sys-theme-options">
-          {themes.map(({ key, label, icon: Icon }) => (
+          {themes.map(({ key, label }) => (
             <button
               key={key}
               className={`sys-theme-choice ${preferences.theme === key ? 'active' : ''}`}
               onClick={() => set('theme', key, `${label} theme`)}
               aria-pressed={preferences.theme === key}
             >
-              <Icon size={15} />
+              <span className={`settings-mock settings-mock-${key}`} aria-hidden="true" />
               <span>{label}</span>
             </button>
           ))}
