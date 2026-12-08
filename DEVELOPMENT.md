@@ -18,12 +18,25 @@ On Windows, start the Tauri application with:
 
 ```powershell
 npm run tauri dev
-npm run tauri build
+npm run tauri build -- --target x86_64-pc-windows-msvc
 ```
 
 Build before browser tests. Install the test browser once with `npx playwright install chromium`, then run `npm run test:browser`. The suite starts a preview server on port 4173.
 
 In Codex Cloud, use the installed browser with `OMNIOS_BROWSER_PATH=/usr/bin/chromium npm run test:browser`. To serve the built UI through an authenticated Cloud preview, bind port 3000 and set `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` to the environment’s verified preview hostname.
+
+## Windows Store build
+
+Run these commands from the repository root in a Visual Studio Developer PowerShell with the `x86_64-pc-windows-msvc` Rust toolchain installed. This builds the executable for the MSIX without generating an NSIS installer.
+
+```powershell
+npm ci
+npm run build
+cargo build --manifest-path src-tauri/Cargo.toml --release --locked --target x86_64-pc-windows-msvc --features tauri/custom-protocol --bin omnios
+python .\store\verify_omnios_imports.py .\src-tauri\target\x86_64-pc-windows-msvc\release\omnios.exe
+```
+
+The import check catches the orphaned `GetCurrentThreadId` import that crashed the original Windows preview at startup. A passing result is a static check. Verify launch and tray behavior on Windows with the signed package. If Smart App Control blocks unsigned build tools or build scripts, build in a separate environment that targets Windows x64 MSVC.
 
 ## Layout
 
